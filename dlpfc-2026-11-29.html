@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DLPFC Research &middot; 前額葉皮質文獻日報 &middot; 2026年11月29日</title>
+<meta name="description" content="2026年11月29日 前額葉皮質文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .link-banner { margin-top: 16px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-banner + .link-banner { margin-top: 12px; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DLPFC Research &middot; 前額葉皮質文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年11月29日（週日）</span>
+        <span class="badge badge-count">📊 5 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日共收錄 5 篇前額葉皮質相關文獻，涵蓋多個研究領域。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#1</span>
+    <span class="emoji-icon">⚡</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>甲基苯丙胺調節AMPA受體運輸而非突觸結構密度，逆轉慢性壓力大鼠的抑鬱樣表型</h3>
+  <p class="journal-source">Molecular biology reports &middot; Methylphenidate regulates alpha-amino-3-hydroxy-5-methyl-4-isoxazolepropionic acid receptor trafficking rather than structural synapse density in rats subjected to chronic unpredictable mild stress</p>
+  <p>研究發現低劑量亞急性甲基苯丙胺治療能快速逆轉慢性不可預期輕度壓力（CUMS）大鼠的快感缺失、運動遲滯及行為絕望，其機制在於選擇性上調海馬與前額葉皮質GluR1 Ser845磷酸化（AMPA受體運輸關鍵位點），而非改變總GluR1或PSD-95表達，提示其作為快速作用抗憂鬱劑透過功能性突觸可塑性而非結構重組發揮療效。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">慢性不可預期輕度壓力（CUMS）大鼠模型</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">甲基苯丙胺 2.0 mg/kg/天 口服 7天</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">氟西汀 10 mg/kg/天 及生理食鹽水對照組</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">蔗糖偏好、強迫游泳、開放場行為；海馬與PFC GluR1 Ser845磷酸化、總GluR1、PSD-95蛋白表達</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">抗憂鬱</span><span class="tag">AMPA受體</span><span class="tag">快速作用</span><span class="tag">前額葉皮質</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43102656/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#2</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>跨物種情感共情：從人類與啮齒類觀察恐懼與共情性疼痛研究的啟示</h3>
+  <p class="journal-source">General psychiatry &middot; Affective empathy across species: Insights from human and rodent studies on observational fear and empathic pain</p>
+  <p>綜述整合跨物種證據，指出觀察恐懼與共情性疼痛依賴保守的腦網路（前額葉皮質、前島葉、前扣帶回），啮齒類模型進一步揭示催產素、多巴胺、5-羥色胺及前扣帶回-基底外側杏仁核迴路、海馬-杏仁核振盪與鏡像神經元系統的調節角色，為自閉症、精神分裂症等社會認知障礙提供轉化研究靶點。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">人類與啮齒類動物</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">觀察恐懼與共情性疼痛範式</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">認知共情（透視獲取）缺乏啮齒類模型</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">神經迴路（PFC-AIC-ACC）、神經遞質調節、精神疾病相關性</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">共情</span><span class="tag">跨物種</span><span class="tag">前扣帶回</span><span class="tag">轉化醫學</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43105752/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#3</span>
+    <span class="emoji-icon">🔄</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>較高轉換能力與恐懼泛化過程中威脅-安全區分度降低相關</h3>
+  <p class="journal-source">Biological psychology &middot; Higher Shifting Ability Is Associated with Reduced Threat-Safety Differentiation During Fear Generalization</p>
+  <p>研究發現執行功能中「轉換」能力較佳者，在恐懼泛化任務中表現出威脅-安全刺激區分度降低、對泛化刺激的電擊期待評分較高，且左側背外側前額葉皮質氧合血紅素反應較低；更新與抑制功能則無顯著關聯，揭示轉換能力與恐懼過度泛化的特定前額葉神經機制。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">80名健康成人</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">執行功能任務（轉換、更新、抑制）+ 恐懼條件化與泛化任務</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">高 vs 低轉換能力組別</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">電擊期待評分、皮膚電導反應、左DLPFC fNIRS氧合血紅素訊號</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">執行功能</span><span class="tag">恐懼泛化</span><span class="tag">背外側前額葉</span><span class="tag">焦慮易感性</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43098337/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#4</span>
+    <span class="emoji-icon">🎯</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>Psych-TRAP工作流程：全腦標記精神疾病相關行為激活的神經元集合</h3>
+  <p class="journal-source">Molecular psychiatry &middot; Neuronal assemblies activated by psychiatrically relevant behavior: from brain-wide labeling to regional assessment</p>
+  <p>團隊開創Psych-TRAP工作流程，永久標記小鼠社會互動期間瞬時激活的神經元，全腦單細胞解析度量化激活密度。在15q13.3微缺失精神疾病風險模型中，發現社會互動受損伴隨前額葉皮質reelin陽性GABA能神經元及躯體感覺皮質生長抑素陽性神經元激活模式改變，為精神疾病易感環路精準定靶提供強大工具。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">15q13.3微缺失小鼠模型 vs 野生型</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Psych-TRAP全腦神經元活性永久標記與量化工作流程</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">社會互動行為期間 vs 家籠基線</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">全腦激活神經元密度分布、PFC reelin+及S1 SST+ GABA能神經元激活模式差異</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">神經環路標記</span><span class="tag">15q13.3微缺失</span><span class="tag">社會行為</span><span class="tag">GABA能亞型</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43099071/" target="_blank">閱讀原文 →</a>
+  </div>
+</div></div>
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>μ阿片受體神經元在前額葉與躯體感覺皮質的細胞類型、地形與連接特徵差異</h3>
+  <p class="journal-source">Cell reports</p>
+  <p>運用交叉遺傳工具、單細胞轉錄組、病毒追蹤與電生理，研究鑑定小鼠皮質Oprm1表達神經元主要為深層抑制性與錐體細胞亞型，投射至特定視丘核與第一層皮質內投射，且集中於側區（躯體感覺皮質）而非內側前額葉區，挑戰既有認知：內側前額葉μ受體豐度可能源自視丘輸入而非局部神經元，重新定義阿片鎮痛與成癮的皮質迴路基質。</p>
+  <div class="card-footer">
+    <span class="tag">μ阿片受體</span><span class="tag">單細胞轉錄組</span><span class="tag">皮質迴路</span><span class="tag">阿片成癮</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43102875/" target="_blank">PubMed →</a>
+  </div>
+</div></div>
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">臨床轉化研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">綜述/理論</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">認知神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">方法學/工具開發</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">基礎神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div></div>
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">抗憂鬱</span><span class="keyword">AMPA受體</span><span class="keyword">快速作用</span><span class="keyword">前額葉皮質</span><span class="keyword">共情</span><span class="keyword">跨物種</span><span class="keyword">前扣帶回</span><span class="keyword">轉化醫學</span><span class="keyword">執行功能</span><span class="keyword">恐懼泛化</span><span class="keyword">背外側前額葉</span><span class="keyword">焦慮易感性</span></div></div>
+
+  
+  <div class="link-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy me a coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3-ultra-550b-a55b</span>
+    <span><a href="https://github.com/u8901006/dlpfc-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
