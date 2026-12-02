@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DLPFC Research &middot; 前額葉皮質文獻日報 &middot; 2026年12月2日</title>
+<meta name="description" content="2026年12月2日 前額葉皮質文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .link-banner { margin-top: 16px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-banner + .link-banner { margin-top: 12px; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DLPFC Research &middot; 前額葉皮質文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月2日（週三）</span>
+        <span class="badge badge-count">📊 20 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日共收錄 20 篇前額葉皮質相關文獻，涵蓋多個研究領域。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#1</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>血管周圍細胞調節社會壓力下的腦血管完整性：小鼠與人類抑鬱症研究</h3>
+  <p class="journal-source">Nature communications &middot; Pericytes modulate brain vascular integrity in social stress in mice and human depression</p>
+  <p>研究發現血管周圍細胞在雌性小鼠與女性抑鬱症患者前額葉皮質中呈現性別特異性轉錄體、形態與功能改變；PDGFB:PDGFRB 訊號傳導調控血腦屏障動態，恢復血管周圍細胞覆蓋可促進壓力應對，PDGF-BB 血清濃度與抑鬱症狀相關，提供新治療標的與血液生物標記。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">雌性小鼠與女性重度抑鬱症患者</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">血管周圍細胞 PDGFRB 訊號調節</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">雄性小鼠與健康對照</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">焦慮/抑鬱樣行為、血腦屏障完整性、PDGF-BB 血清水平</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">抑鬱症</span><span class="tag">血管周圍細胞</span><span class="tag">血腦屏障</span><span class="tag">性別差異</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43113639/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#2</span>
+    <span class="emoji-icon">💊</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>神經幹細胞源性胞外囊泡透過 miR-16-5p/Cxcr4 軸抑制小膠質細胞功能障礙治療抑鬱症</h3>
+  <p class="journal-source">MedComm &middot; Neural Stem Cell-Derived Extracellular Vesicles Inhibit Microglial Dysfunction in Depression Through Targeting miR-16-5p/Cxcr4 Axis</p>
+  <p>靜脈注射神經幹細胞胞外囊泡可通過血腦屏障被小膠質細胞攝取，其攜帶的 miR-16-5p 抑制 Cxcr4 表達，逆轉慢性束縛壓力小鼠的抑鬱樣行為、神經炎症、突觸吞噬與樹突棘損失，且無器官毒性，展現作為重度抑鬱症新型治療策略的潛力。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">慢性束縛壓力誘導抑鬱樣小鼠模型</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">神經幹細胞源性胞外囊泡 (NSC-EVs) 靜脈注射</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">載體對照 / miR-16-5p 敲除 EVs</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">抑鬱樣行為、神經炎症、突觸密度、樹突棘、器官毒性</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">抑鬱症</span><span class="tag">胞外囊泡</span><span class="tag">miR-16-5p</span><span class="tag">小膠質細胞</span><span class="tag">Cxcr4</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43115652/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#3</span>
+    <span class="emoji-icon">⚡</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>相位特異性前扣帶-外側前額葉 theta 交流電刺激改變動機認知</h3>
+  <p class="journal-source">The Journal of neuroscience &middot; Phase-Specific Frontocingulate Theta Stimulation Changes Motivated Cognition</p>
+  <p>雙焦點相位特異性 tACS 證實：dmPFC/dACC 與 dlPFC 之間同相 theta 刺激增強獎勵對工作記憶表現的調節，反相刺激則減弱情境適應性認知控制調整，但不影響獎勵/成本價值評估，因果證實前額葉 theta 相位耦合調控動機化認知控制。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">41 位健康成人</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">同相 vs 反相雙焦點 theta-tACS (dmPFC/dACC + dlPFC)</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">假刺激</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">獎勵情境下工作記憶表現、認知控制分配、價值決策</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">tACS</span><span class="tag">認知控制</span><span class="tag">動機</span><span class="tag">dmPFC</span><span class="tag">dlPFC</span><span class="tag">theta 節律</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43113466/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#4</span>
+    <span class="emoji-icon">🧭</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>跨物種目標導向導航中價值編碼的神經機制：目標、路徑與策略</h3>
+  <p class="journal-source">Neuroscience and biobehavioral reviews &middot; Goals, routes, and strategies: neural mechanisms of value coding in goal-directed navigation across species</p>
+  <p>綜合動物電生理、電路干擾與人類神經影像證據，闡述海馬-內嗅皮質產生情境依賴地圖與前瞻軌跡，腹側紋狀體-眶額皮質-多巴胺中腦賦予獎勵價值；背內側/外側前額皮質權衡空間風險不確定性，優內側頂皮質評估距離導向策略，指出跨物種前額葉同源性與因果機制等知識缺口。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">跨物種 (齧齒類、靈長類、人類)</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">目標導向導航任務</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同腦區操控/記錄條件</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">空間價值編碼、策略選擇、神經動態</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">導航</span><span class="tag">價值決策</span><span class="tag">海馬體</span><span class="tag">前額葉皮質</span><span class="tag">跨物種</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43119317/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#5</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>經顱交流電刺激促進早期意識障礙患者意識恢復：隨機對照試驗</h3>
+  <p class="journal-source">Brain and behavior &middot; Transcranial Alternating Current Stimulation for Promoting Recovery of Consciousness in Patients With Early Disorders of Consciousness: A Randomized Controlled Trial</p>
+  <p>針對 60 例早期 DOC 患者進行 10 Hz tACS 刺激左 DLPFC 兩週，主要結果 CRS-R 評分顯著優於假刺激組 (p=0.046)，GCS 與 MMN 亦有顯著改善，證實 DLPFC 為意識恢復關鍵調節節點。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">早期意識障礙患者</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">10 Hz tACS 刺激左 DLPFC</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">假刺激 + 常規康復</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">CRS-R、GCS、MMN 改善</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">tACS</span><span class="tag">DLPFC</span><span class="tag">DOC</span><span class="tag">RCT</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43099981/" target="_blank">閱讀原文 →</a>
+  </div>
+</div></div>
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔢</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>注意揭示靈長類前額葉皮質瞬間計數與大數估計的獨特神經碼</h3>
+  <p class="journal-source">Proceedings of the National Academy of Sciences</p>
+  <p>單神經元記錄顯示：注意力誘導瞬間計數 (subitizing) 與估計的雙重表徵，注意下群體活動在數量 4 處呈現邊界並分離為兩簇，被動觀看則合併為連續表徵，證實瞬間計數非獨立系統而是由注意力誘發，與工作記憶共享容量限制。</p>
+  <div class="card-footer">
+    <span class="tag">數量認知</span><span class="tag">瞬間計數</span><span class="tag">注意力</span><span class="tag">前額葉皮質</span><span class="tag">單神經元</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43117817/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>跨代教育流動與晚年認知表現：墨西哥與南非農村地區的比較</h3>
+  <p class="journal-source">Social science &amp; medicine</p>
+  <p>分析兩國農村長者數據發現，跨代向上教育流動及雙代正規教育均與多認知領域表現正相關，但向上流動者得分仍低於雙代受教育者。強調歷史教育改革、教育品質與城鄉差異等生命週期社會決定因素在低中收入國家認知老化研究中的關鍵作用。</p>
+  <div class="card-footer">
+    <span class="tag">認知老化</span><span class="tag">教育流動</span><span class="tag">健康公平</span><span class="tag">LMICs</span><span class="tag">生命週期流行病學</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42854270/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">⚙️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>神經動力學理論在重度憂鬱症神經迴路研究中的應用：神經能量方法綜述</h3>
+  <p class="journal-source">Cognitive neurodynamics</p>
+  <p>提出整合多尺度計算框架（從離子通道到 VTA-NAc-mPFC 多巴胺迴路），證明 MDD 條件下中型棘狀神經元 (MSN) 與錐體神經元能量消耗降低、能量編碼效率下降，且膜電位與瞬間功率相關性受多巴胺調控。確立神經能量編碼作為 MDD 潛在機制性生物標記與研究方法論。</p>
+  <div class="card-footer">
+    <span class="tag">計算神經科學</span><span class="tag">神經能量理論</span><span class="tag">重度憂鬱症</span><span class="tag">多巴胺迴路</span><span class="tag">生物標記</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41822235/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔬</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>tDCS 透過促進突觸囊泡融合釋放改善早期阿茲海默症</h3>
+  <p class="journal-source">Military Medical Research</p>
+  <p>動物實驗證實左 PFC tDCS 可上調 SNARE 複合體 (Snap25、Syt1)、增強突觸囊泡釋放概率與傳遞效能，進而逆轉 5×FAD 小鼠工作記憶缺陷；抑制 SNARE 表達可消除療效，確立分子機制。</p>
+  <div class="card-footer">
+    <span class="tag">tDCS</span><span class="tag">Alzheimer</span><span class="tag">SNARE</span><span class="tag">突觸可塑性</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41953054/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">⚡</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>tDCS 改善全腦放療患者認知表現並調節 QEEG beta/theta 能譜</h3>
+  <p class="journal-source">IBRO neuroscience reports</p>
+  <p>40 例腦轉移患者接受 WBRT 期間同步 DLPFC tDCS (2 mA, 20 次)，N-back 正確率提升 60%，CPT 提升 42%，beta 功率降 51%、theta 降 84%，並下調外周 DYRK1A、MMP2/9、VEGF 炎症標誌。</p>
+  <div class="card-footer">
+    <span class="tag">tDCS</span><span class="tag">WBRT</span><span class="tag">認知保護</span><span class="tag">QEEG</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42769896/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>腸道之外：神經炎症驅動炎症性腸病併發焦慮憂鬱的機制</h3>
+  <p class="journal-source">The Biochemical journal</p>
+  <p>綜述闡述 IBD 腸屏障破損 → 系統性炎症 → BBB 滲透 → 海馬與 PFC 小膠質細胞活化/氧化應激 → 神經生成與突觸可塑性受損 → 焦慮/憂鬱；並指出 VN/HPA 軸失調形成惡性循環，提供整合治療新靶點。</p>
+  <div class="card-footer">
+    <span class="tag">IBD</span><span class="tag">腸腦軸</span><span class="tag">神經炎症</span><span class="tag">PFC</span><span class="tag">綜述</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42984382/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💡</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>非侵入性經顱神經調控治療過動性膀胱的前瞻性單臂導向試驗方案</h3>
+  <p class="journal-source">Contemporary clinical trials communications</p>
+  <p>首創 fMRI 導向個體化定標，先低頻抑制盆腔 SMA 再高頻興奮 DLPFC，主要終點為滿/空膀胱狀態下 LUT 控制網絡功能連接變化，次要終點含 OAB 症狀、生活品質，為難治性 OAB 提供全新上游調控策略。</p>
+  <div class="card-footer">
+    <span class="tag">rTMS</span><span class="tag">OAB</span><span class="tag">fMRI導向</span><span class="tag">DLPFC</span><span class="tag">SMA</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42781031/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>非侵入性腦刺激治療ADHD的療效與安全性：雙盲隨機對照試驗的系統性回顧與荟萃分析</h3>
+  <p class="journal-source">Psychiatry research</p>
+  <p>納入15項雙盲RCT（746名參與者），結果顯示NIBS整體顯著改善ADHD症狀（SMD=-1.12），但異質性極高（I²=94%）。亞組分析提示高頻rTMS以8字型線圈刺激右前額葉皮質可能為最佳協議；tDCS與TNS則無顯著療效。雖然耐受性良好，但目前證據仍不足以支持常規臨床應用。</p>
+  <div class="card-footer">
+    <span class="tag">ADHD</span><span class="tag">NIBS</span><span class="tag">rTMS</span><span class="tag">Meta-analysis</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42772174/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📊</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>深層TMS對重性憂鬱症QEEG功率、不对稱性與相herence指標的影響</h3>
+  <p class="journal-source">Psychiatry research</p>
+  <p>75名MDD患者接受36次深層TMS治療後，反應率達82.6%，憂鬱症狀顯著改善。QEEG顯示左前額葉δ波功率下降、前額β波不对稱性左側化、左前額葉與顳葉間相herence增強，提供深層TMS透過調節前額葉網路神經生理機制的證據。</p>
+  <div class="card-footer">
+    <span class="tag">MDD</span><span class="tag">Deep TMS</span><span class="tag">qEEG</span><span class="tag">神經生理機制</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42700487/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🩸</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>血漿pTau-217高值認知正常老人靜息態與Stroop任務時前額葉血流動力學改變</h3>
+  <p class="journal-source">Neuroimage. Reports</p>
+  <p>41位認知正常老人以fNIRS測量前額葉血氧動力學。高pTau-217組靜息態HbO降低，但Stroop一致試驗過度活化，且呈現反應時間變慢、心臟-大腦耦合模式反轉（右側前額葉HbO與心率強正相關）及半球間同步性減弱，提示前額葉代償機制在AD早期病理階段已出現改變。</p>
+  <div class="card-footer">
+    <span class="tag">pTau-217</span><span class="tag">fNIRS</span><span class="tag">前臨床AD</span><span class="tag">前額葉血流動力學</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42787480/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧩</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>神經生理心理療法對合併產前酒精暴露之領養兒童執行功能的療效評估</h3>
+  <p class="journal-source">Journal of child &amp; adolescent trauma</p>
+  <p>擴大樣本驗證NPP療效：接受NPP兒童（N=76）在整體執行功能、行為調節、情緒控制（BRIEF量表）及教師回報指標上均顯著優於控制組；線性混合模型顯示不論是否合併PAE，NPP均有效改善行為調節指數。整合體感、創意與雙向療法的多模式介入可促進神經生理適應。</p>
+  <div class="card-footer">
+    <span class="tag">發展性創傷</span><span class="tag">FASD</span><span class="tag">NPP</span><span class="tag">執行功能</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42991958/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔬</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>慢性壓力通往認知衰退的路徑：炎症與免疫相關基因表達的多隊列中介分析</h3>
+  <p class="journal-source">Brain, behavior, &amp; immunity - health</p>
+  <p>結合MIDUS（N=209-276）與UK Biobank（N達132,068）兩大隊列，證實童年身體/情感虐待為成年認知表現較差的最一致預測因子。UKB數據顯示C-反應蛋白部分中介童年虐待與流體智力的關聯，細胞間黏附分子-1中介情感虐待與處理速度關聯；炎症雖相關但未完全解釋壓力相關認知差異，提示平行生物心理社會路徑並存。</p>
+  <div class="card-footer">
+    <span class="tag">慢性壓力</span><span class="tag">炎症中介</span><span class="tag">UK Biobank</span><span class="tag">認知老化</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42894780/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>領域特異性主觀認知抱怨與老年人術後認知測驗表現：一項以患者為中心的前瞻性隊列研究</h3>
+  <p class="journal-source">The American journal of geriatric psychiatry</p>
+  <p>研究發現老年非心臟手術患者術後主觀認知抱怨與客觀認知下降（語言流暢度、工作記憶、記憶學習）顯著相關，但靈敏度低，無法作為獨立篩檢工具。患者回報的症状可能反映早期認知易感性。</p>
+  <div class="card-footer">
+    <span class="tag">圍術期神經認知障礙</span><span class="tag">主觀認知抱怨</span><span class="tag">老年醫學</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42855369/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">⚡</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>延長高解析經顱直流電刺激透過感覺運動網路改變改善慢性精神分裂症認知功能：一項靜態 fMRI 研究</h3>
+  <p class="journal-source">The journal of ECT</p>
+  <p>雙盲對照試驗證實，延長高解析 tDCS (20 次/10 天) 可顯著改善慢性精神分裂症患者的認知症狀與疾病嚴重度，並增強感覺運動網路功能連結，療效維持 6 週，安全耐受性良好。</p>
+  <div class="card-footer">
+    <span class="tag">HD-tDCS</span><span class="tag">精神分裂症認知障礙</span><span class="tag">神經調節療法</span><span class="tag">fMRI</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/40493781/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📝</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>晚年憂鬱症中的神經調節與認知</h3>
+  <p class="journal-source">Neuropsychopharmacology</p>
+  <p>綜述闡述前額葉皮質突觸可塑性受損驅動晚年憂鬱認知衰退與癡呆風險，系統比較 ECT、rTMS、tES、FUS 四大非手術神經調節療法促進皮質可塑性的機制，強調未來需發展個體化、機制導向的精準介入策略。</p>
+  <div class="card-footer">
+    <span class="tag">晚年憂鬱症</span><span class="tag">神經調節</span><span class="tag">前額葉可塑性</span><span class="tag">癡呆預防</span><span class="tag">綜述</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/41545465/" target="_blank">PubMed →</a>
+  </div>
+</div></div>
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">神經調控/臨床試驗</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">臨床治療/神經調節</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經免疫/血管機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經免疫/再生醫學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">腦刺激/認知神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">系統神經科學/綜述</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">認知神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經調控/機制研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">轉化醫學/機制綜述</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經調控/臨床試驗方案</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">生物標記/神經影像</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">臨床心理/介入</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">流行病學/機制研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">臨床研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">臨床試驗</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">綜述文章</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">流行病學研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">理論/計算模型</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div></div>
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">抑鬱症</span><span class="keyword">血管周圍細胞</span><span class="keyword">血腦屏障</span><span class="keyword">性別差異</span><span class="keyword">胞外囊泡</span><span class="keyword">miR-16-5p</span><span class="keyword">小膠質細胞</span><span class="keyword">Cxcr4</span><span class="keyword">tACS</span><span class="keyword">認知控制</span><span class="keyword">動機</span><span class="keyword">dmPFC</span></div></div>
+
+  
+  <div class="link-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy me a coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3-ultra-550b-a55b</span>
+    <span><a href="https://github.com/u8901006/dlpfc-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
