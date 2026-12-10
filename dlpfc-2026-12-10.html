@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DLPFC Research &middot; 前額葉皮質文獻日報 &middot; 2026年12月10日</title>
+<meta name="description" content="2026年12月10日 前額葉皮質文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .link-banner { margin-top: 16px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-banner + .link-banner { margin-top: 12px; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DLPFC Research &middot; 前額葉皮質文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月10日（週四）</span>
+        <span class="badge badge-count">📊 10 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日共收錄 10 篇前額葉皮質相關文獻，涵蓋多個研究領域。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#1</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>前邊緣皮質的神經活動與可塑性對老鼠二級條件性恐懼的獲取與鞏固至關重要</h3>
+  <p class="journal-source">The Journal of Neuroscience &middot; The acquisition and consolidation of second-order conditioned fear in rats requires neuronal activity and plasticity in the prelimbic cortex.</p>
+  <p>研究證實前邊緣皮質（PL）在二級恐懼條件化的獲取與鞏固中扮演關鍵角色，需依賴NMDA受體活動與全新蛋白質合成，這與一級恐懼條件化依賴基底外側杏仁核（BLA）的機制截然不同，揭示恐懼記憶層級處理的獨特神經基質。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">雌性老鼠</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">PL區給予muscimol、D-APV或cycloheximide</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">載體對照組</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">二級恐懼條件化的獲取與鞏固表現</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">恐懼條件化</span><span class="tag">前邊緣皮質</span><span class="tag">記憶鞏固</span><span class="tag">NMDA受體</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43154844/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#2</span>
+    <span class="emoji-icon">🎯</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>rTMS治療難治性憂鬱症時，快感缺失改善獨立預測自殺意念減少</h3>
+  <p class="journal-source">European Archives of Psychiatry and Clinical Neuroscience &middot; Anhedonia improvement is independently associated with reduced suicidal ideation during rTMS in treatment-resistant depression.</p>
+  <p>針對76名合併自殺意念的難治性憂鬱症患者研究發現，左背外側前額葉10Hz rTMS治療後，MADRS快感缺失因子評分改善程度獨立預測自殺意念減少（β=0.40, p=0.002），且此關聯性超越整體憂鬱症狀改善，提示針對性改善快感缺失可能為降低自殺風險的關鍵治療標的。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">合併自殺意念的難治性憂鬱症患者 (n=76)</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">左DLPFC 10Hz rTMS治療</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">治療前基線</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">MADRS快感缺失因子變化與自殺意念條目變化的關聯</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">rTMS</span><span class="tag">快感缺失</span><span class="tag">自殺意念</span><span class="tag">難治性憂鬱症</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43158922/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#3</span>
+    <span class="emoji-icon">🔬</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>CCL2/CCR2介導的單核細胞募集驅動高溫下甲基苯丙胺誘導的類憂鬱行為</h3>
+  <p class="journal-source">Molecular Psychiatry &middot; CCL2/CCR2-mediated monocyte-macrophage recruitment drives methamphetamine-induced depressive-like behaviors in male mice under elevated ambient temperature.</p>
+  <p>結合單細胞轉錄體與行為藥理學，研究發現高溫環境下甲基苯丙胺暴露導致CCR2+促炎巨噬細胞浸潤內側前額葉皮質（mPFC），透過IL-1β訊號與小膠質細胞激活破壞突觸完整性，引發類憂鬱行為；CCR2基因敲除或藥理抑制、mPFC局部中和IL-1β均可逆轉病理改變，確立神經免疫軸為新治療標的。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">雄性小鼠 (高溫28°C + 甲基苯丙胺暴露)</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">CCR2基因敲除 / RS504393藥理抑制 / mPFC抗IL-1β抗體 / 小膠質細胞清除</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">野生型對照組</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">類憂鬱行為、神經炎症標記、突觸完整性</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">甲基苯丙胺</span><span class="tag">神經炎症</span><span class="tag">CCR2</span><span class="tag">IL-1β</span><span class="tag">小膠質細胞</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43155135/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#4</span>
+    <span class="emoji-icon">🧩</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>皮質-尾狀核回路更新關於潛在任務狀態的主觀信念</h3>
+  <p class="journal-source">Science &middot; A corticostriatal circuit updates subjective beliefs about latent task states.</p>
+  <p>利用光遺傳學記錄與操控OFC投射至中間/吻側尾狀核（CPi/CPr）的神經元，發現此回路在議價階段代表老鼠對獎勵狀態的信念，在獲得獎勵時編碼用於信念更新的證據；干擾更新時期的投射會破壞後續試次的隱性狀態表徵與行為，揭示信念更新的精確皮質-基底神經節機制。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">執行隱性獎勵狀態任務的老鼠</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">光遺傳學刺激/抑制 OFC→CPi/CPr 投射</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照病毒組 / 無光照條件</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">信念表徵神經活動、行為選擇準確度</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">決策神經科學</span><span class="tag">眶額皮質</span><span class="tag">尾狀核</span><span class="tag">信念更新</span><span class="tag">隱性狀態</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43131363/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#5</span>
+    <span class="emoji-icon">⚡</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>前邊緣皮質投射至後背側被蓋核關鍵參與可卡因運動致敏化的發展</h3>
+  <p class="journal-source">Behavioural Brain Research &middot; Prelimbic Cortex Projections to the Laterodorsal Tegmental Nucleus critically contribute to the development of cocaine locomotor sensitization in mice.</p>
+  <p>發現前邊緣皮質（PrL）直接投射至後背側被蓋核（LDTg），光遺傳學抑制此投射可阻斷可卡因誘導的運動致敏化發展，且此效應在雌性小鼠中更顯著；提示PrL→LDTg→VTA谷氨酸能回路構成成癮相關神經可塑性的關鍵節點，且存在性別差異。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">雄性與雌性小鼠</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">光遺傳學抑制 PrL→LDTg 投射 (Halorhodopsin) + 可卡因致敏化範式</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">eYFP對照組 + 可卡因</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">運動致敏化表現、急性可卡因運動反應</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">可卡因</span><span class="tag">運動致敏化</span><span class="tag">前邊緣皮質</span><span class="tag">LDTg</span><span class="tag">性別差異</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43148681/" target="_blank">閱讀原文 →</a>
+  </div>
+</div></div>
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">😴</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>ADHD兒童症狀與日常執行功能關聯：睡眠問題的中介角色</h3>
+  <p class="journal-source">European Child &amp; Adolescent Psychiatry</p>
+  <p>針對189名ADHD兒童研究發現，不專注症狀透過照護者回報睡眠問題(CSHQ)間接預測日常執行功能困難(BRIEF)；過動/衝動症狀無顯著中介效應。活動計睡眠參數無中介效應，提示主觀睡眠品質比客觀量測更相關。</p>
+  <div class="card-footer">
+    <span class="tag">ADHD</span><span class="tag">睡眠問題</span><span class="tag">執行功能</span><span class="tag">中介效應</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43147256/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👁️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>兒童執行功能任務中注視指標與心不在焉的關聯</h3>
+  <p class="journal-source">Journal of Experimental Child Psychology</p>
+  <p>125名兒童與25名成人執行三項執行功能任務時，心不在焉期間注視點偏離螢幕中心，顯示注意力脫離目標導向；較年幼兒童注視次數減少，成人眨眼增加。建立兒童心不在焉眼動生物標記初步證據。</p>
+  <div class="card-footer">
+    <span class="tag">心不在焉</span><span class="tag">眼動追蹤</span><span class="tag">執行功能任務</span><span class="tag">兒童認知神經科學</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43138885/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>合併輕度認知障礙與否的晚期憂鬱症灰白質異常：座標型元分析</h3>
+  <p class="journal-source">Cerebral Cortex</p>
+  <p>此元分析發現晚期憂鬱症核心灰白質缺損位於右側島葉，而合併輕度認知障礙者額葉-基底核與邊緣系統擴散性萎縮更顯著，提示島葉為共同病理基質，額葉系統受損則標記認知受損亞型。</p>
+  <div class="card-footer">
+    <span class="tag">晚期憂鬱症</span><span class="tag">輕度認知障礙</span><span class="tag">元分析</span><span class="tag">神經影像</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43138485/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🩺</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>兒童期發展型全身性紅斑性狼瘡患者的不良童年經驗負荷與執行功能關聯</h3>
+  <p class="journal-source">Arthritis Care &amp; Research</p>
+  <p>研究發現72%兒童期狼瘡患者經歷至少一項不良童年經驗(ACE)，30%達高風險(≥4項)；高ACE組別在焦慮、憂鬱、疲勞、疼痛干擾及執行功能(BRIEF-2)均顯著較差，強調創傷知情照護必要性。</p>
+  <div class="card-footer">
+    <span class="tag">全身性紅斑性狼瘡</span><span class="tag">不良童年經驗</span><span class="tag">執行功能</span><span class="tag">心理社會預後</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43147087/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📱</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>MyCog數位卡片分類與圖片序列記憶測驗在高齡者的重測信度</h3>
+  <p class="journal-source">Journal of Alzheimer&#039;s Disease</p>
+  <p>MyCog平板電腦版執行功能(DCCS)與記憶(PSM)子測驗在認知正常高齡者表現出中等重測信度(ICC 0.64-0.74)；DCCS有練習效應需注意，PSM穩定性較佳，支持其作為初級照護認知篩檢工具潛力。</p>
+  <div class="card-footer">
+    <span class="tag">數位認知測驗</span><span class="tag">重測信度</span><span class="tag">高齡者</span><span class="tag">執行功能篩檢</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43142195/" target="_blank">PubMed →</a>
+  </div>
+</div></div>
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">基礎神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">臨床精神醫學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">轉譯神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">系統神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">成癮神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">老年精神醫學/神經影像</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">小兒風濕免疫/心理神經免疫學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經心理學評估/數位醫療</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">兒童青少年精神醫學/睡眠醫學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">認知神經科學/發展心理學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">1</span>
+    </div></div>
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">恐懼條件化</span><span class="keyword">前邊緣皮質</span><span class="keyword">記憶鞏固</span><span class="keyword">NMDA受體</span><span class="keyword">rTMS</span><span class="keyword">快感缺失</span><span class="keyword">自殺意念</span><span class="keyword">難治性憂鬱症</span><span class="keyword">甲基苯丙胺</span><span class="keyword">神經炎症</span><span class="keyword">CCR2</span><span class="keyword">IL-1β</span></div></div>
+
+  
+  <div class="link-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy me a coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3-ultra-550b-a55b</span>
+    <span><a href="https://github.com/u8901006/dlpfc-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
