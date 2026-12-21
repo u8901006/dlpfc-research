@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DLPFC Research &middot; 前額葉皮質文獻日報 &middot; 2026年12月21日</title>
+<meta name="description" content="2026年12月21日 前額葉皮質文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .link-banner { margin-top: 16px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-banner + .link-banner { margin-top: 12px; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DLPFC Research &middot; 前額葉皮質文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月21日（週一）</span>
+        <span class="badge badge-count">📊 83 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日共收錄 83 篇前額葉皮質相關文獻，涵蓋多個研究領域。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#1</span>
+    <span class="emoji-icon">📊</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>2型糖尿病伴反覆低血糖患者前額葉激活受阻但全球認知保存</h3>
+  <p class="journal-source">Diabetes research and clinical practice &middot; Blunted prefrontal activation despite preserved global cognition in type 2 diabetes with recurrent hypoglycemia.</p>
+  <p>研究發現，2型糖尿病患者伴隨反覆低血糖者在語言流暢任務中，前額葉(包括 FPA 和 DLPFC) task-evoked HbO2 濃度顯著降低，表明前額葉功能出現微小異常，儘管全球認知評分無差異，提示 fNIRS 作為亞臨床前額葉功能偵測的潛力。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Type 2 diabetes with recurrent hypoglycemia</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Task-evoked prefrontal hemodynamic response</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Non-recurrent hypoglycemia patients</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Prefrontal functional abnormalities</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">2型糖尿病</span><span class="tag">反覆低血糖</span><span class="tag">前額葉功能</span><span class="tag">fNIRS</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43217993/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#2</span>
+    <span class="emoji-icon">♀️♂️</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>性別決定大腦對創傷的代謝易感性</h3>
+  <p class="journal-source">Communications biology &middot; Sex shapes brain metabolic vulnerability to trauma.</p>
+  <p>研究發現，在老年大鼠中，創傷導致性別依賴的類 PTSD 效應，雌性大鼠表現較高的行為脆弱性以及前額葉、海馬和杓狀核代謝功能的更強烈紊亂，透過 FDG-PET 和轉錄組學鏈結至胰島素和 AMPK 信號通路的改變，突顯了大腦能代謝作為性別知情創傷護理的翻訳目標。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Aged rats</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Trauma</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Sex-dependent effects</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Metabolic vulnerability and behavioral vulnerability in PFC, hippocampus, amygdala</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">性別差異</span><span class="tag">代謝脆弱性</span><span class="tag">PTSD</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43216904/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#3</span>
+    <span class="emoji-icon">📉</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>間歇 theta 爆衝刺激治療阿茲海默病的效果和容忍性: 元分析</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia &middot; Efficacy And Tolerability Of Intermittent Theta‐burst Stimulation In Alzheimer&#039;s Disease: A Meta‐analysis.</p>
+  <p>元分析九項隨機對照試驗，發現整體 MoCA 和 MMSE 評分無顯著改善，但左側 DLPFC 刺激組別顯著改善 MoCA 評分 (MD: 2.30)，提示精準的解剖定位對 iTBS 治療效果至關重要，整體耐受性良好，退出率無顯著差異。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Patients with AD or MCI</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Intermittent theta-burst stimulation (iTBS)</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Sham stimulation</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Cognitive efficacy (MoCA, MMSE scores) and tolerability</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">間歇 theta 爆衝刺激</span><span class="tag">阿茲海默病</span><span class="tag">DLPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43212856/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#4</span>
+    <span class="emoji-icon">🧬</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>老年恆lux屍尾狍保護性蛋白質分析揭示了阿茲海默病潛在治療策略</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia &middot; Proteomic Analysis Of Aging Rhesus Macaques Following Chronic GCPII Inhibition Elucidates Potential Treatment Strategies For Sporadic Ad.</p>
+  <p>研究在老年恆ux屍尾狍身上證實 GCPII 抑制劑 2-MPPA 的慢性處理可改善神經元放電、工作記憶並減少 pT217Tau病理，透過轉錄組學和蛋白質組學識別出一系列與蛋白體降解、白質/tau相關、突触塑性、線粒體穩態和氧化應激相關的蛋白質模組，作為阿茲海默病治療的潛在目標。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Aged rhesus macaques</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Chronic GCPII inhibition with 2-MPPA</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">N/A</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Improved neuronal firing, working memory, and reduced pT217Tau pathology in DLPFC and entorhinal cortex</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">GCPII 抑制</span><span class="tag">保護蛋白質</span><span class="tag">primate model</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43213091/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#5</span>
+    <span class="emoji-icon">⚡</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>Theta 與 Gamma 經顱電刺激選擇性調節神經調質: 一種精準治療方案</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia &middot; Theta And Gamma Transcranial Electrical Stimulation Selectively Engage Neuromodulators In AD: A Precision Therapeutic Approach.</p>
+  <p>研究利用小鼠前額葉表達的遺傳編碼流光感官，證實 theta 頻率刺激優先增強血清素信號，而 gamma 頻率刺激選擇性招募腎上腺素傳輸，兩者均顯著增加谷氨酸基調並調節 PV 星形神經元活動，提供了 tES 頻率-神經調質-星形神經元之間耦合關係的機制基礎，支援精準神經調節策略的發展。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Mouse prefrontal cortex</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Theta (8 Hz) and gamma (40 Hz) tES paradigms</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">N/A</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Frequency-specific engagement of neuromodulator systems and PV interneuron populations</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">顱內電刺激</span><span class="tag">theta</span><span class="tag">gamma</span><span class="tag">神經調質</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43212804/" target="_blank">閱讀原文 →</a>
+  </div>
+</div></div>
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>急性橘素 administration in juvenile frontal traumatic brain injury 的功能性康復</h3>
+  <p class="journal-source">Brain injury</p>
+  <p>研究探討了急性鼻腔給藥的橘素對 juvenile 前額葉創傷功能康復的影響，發現其可改善空間學習，但對空間記憶和社會優勢無顯著影響，顯示 OXT 系統在前額葉受傷後發展中的關鍵作用。</p>
+  <div class="card-footer">
+    <span class="tag">前額葉創傷</span><span class="tag">橘素</span><span class="tag">空間學習</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43221656/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏷️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>同一臉孔，不同標籤：偵測貼有「自閉」標籤臉部的感知機制研究</h3>
+  <p class="journal-source">Autism : the international journal of research and practice</p>
+  <p>研究顯示，將相同臉孔標籤為「自閉」會顯著降低臉部倒影效應，證實標籤效應存在，但經 tDCS stimulations 均未能調節該效應，表明該效應不依賴於此刺激協調的視覺專長機制，更可能涉及社會分類和自閉症污名化相關的刻板印象。</p>
+  <div class="card-footer">
+    <span class="tag">面部識別</span><span class="tag">標籤效應</span><span class="tag">視覺專長</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43216984/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💊</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>T3d-959 對 tauopathy 小鼠模型的效果</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>研究評估 PPAR-δ 誘導劑 T3D-959 在 P301S/E4 tauopathy 小鼠模型中的治療效果，發現於 11 個月時處理組在行為測試中略優於對照組，AT8 染色顯示 p-tau 顯著減少，並觀察到微膠質標記物(TREM2, Spp1)的增加，指出其在保存長期記憶功能方面的潛力。</p>
+  <div class="card-footer">
+    <span class="tag">tauopathy</span><span class="tag">PPAR-δ</span><span class="tag">微膠質</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43212794/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏋️‍♂️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>力量訓練對老年人小血管性認知障礙區域大腦體積的效果</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>為證明 12 個月的 Progressive Resistance Training (PRT) 對老年人小血管性認知障礙患者海馬體和前額葉體積的影響，研究發現雖然干預後總體海馬體和前額葉體積無顯著差異，但體積變化與記憶和執行功能變化相關，顯示體積保存對認知維持至關重要。</p>
+  <div class="card-footer">
+    <span class="tag">力量訓練</span><span class="tag">小血管性認知障礙</span><span class="tag">前額葉體積</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215568/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌿</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>Resveratrol 緩解甲基蟲草酮誘發的羰基壓力和 schizophrenia 相關小鼠行為異常</h3>
+  <p class="journal-source">Biochemical pharmacology</p>
+  <p>研究證實Resveratrol 能減少 MGO 水平並抑制 MGO 誘導的 AGE 形成，在 Glo1-/- 小鼠腦皮質和海馬中降低氧化損害並改善預脈衝抑制(PPI) 缺陷，顯示其在治療羰基壓力相關精神病變異方面的潛力。</p>
+  <div class="card-footer">
+    <span class="tag">Resveratrol</span><span class="tag">羰基壓力</span><span class="tag">prefrontal cortex</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43211992/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔄</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>過度訓練對提示敏感度的影響透過前額葉中野介導</h3>
+  <p class="journal-source">Behavioural brain research</p>
+  <p>研究發現，長達 30  trials 的過度訓練可誘導 attentional set，且化學避光調控 medial prefrontal cortex (mPFC) 會干擾 attentional allocation，導致無關提示的錯誤歸屬和對相關提示關注力下降，證實 mPFC 在過度訓練誘導的 attentional 過程中扮演關鍵角色。</p>
+  <div class="card-footer">
+    <span class="tag">overtraining</span><span class="tag">medial prefrontal cortex</span><span class="tag">attentional set</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43211691/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👁️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>橫額葉皮質改變與急性獲致合攏性內斜眼位的可能關聯</h3>
+  <p class="journal-source">Investigative ophthalmology &amp; visual science</p>
+  <p>發現AACE患者在橫額葉皮質表現出區域同質性異常，其中 rectus gyrus ReHo增加，oSFG和oMFG ReHo減少，且與單眼負性相對調節功能顯著相關，提示橫額葉皮質可能在更高級預rontal 活動與調節調節之間存在可能聯繫。</p>
+  <div class="card-footer">
+    <span class="tag">orbitofrontal cortex</span><span class="tag">regional homogeneity</span><span class="tag">accommodation</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43210208/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💕</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>從自然速配約會中多模態信號預測浪漫選擇</h3>
+  <p class="journal-source">Social cognitive and affective neuroscience</p>
+  <p>研究揭示浪漫選擇由主觀、行為和神經三個層面的跨模態整合支持，其中女性單一腦激活於DLPFC、OFC及前腦極區以及跨腦連結模式為關鍵預測特徵，暴露了性別非對稱性在浪漫決策中的神經基礎。</p>
+  <div class="card-footer">
+    <span class="tag">speed dating</span><span class="tag">multimodal</span><span class="tag">DLPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43206340/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>血管性痴呆女性前額葉皮質組織中甲基五氯四氫葉酸還原酶與菸苯丙胺辛酸蛋白表現量增加</h3>
+  <p class="journal-source">Neuroscience</p>
+  <p>研究發現女性VaD患者前額葉組織中MTHFR和CBS蛋白表現量顯著高於男性，揭示了性別特異性的一-carbon metabolism 在血管性痴呆中的分子機制差異，提供了潛在的分子治療靶點。</p>
+  <div class="card-footer">
+    <span class="tag">MTHFR</span><span class="tag">CBS</span><span class="tag">vascular dementia</span><span class="tag">sex differences</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43205760/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>主要抑鬱症患者前額葉長週 intracortical 抑制作為嚴重程度的潛在生物標記物</h3>
+  <p class="journal-source">Journal of psychiatric research</p>
+  <p>研究發現HDRS-17定義的重度抑鬱症患者前額葉LICI較高，且與雙側海馬-杏仁核和顴葉代謝活動正相關，提示前額葉LICI可能與治療難治性抑鬱症相關，作為潛在的臨床生物標記物。</p>
+  <div class="card-footer">
+    <span class="tag">LICI</span><span class="tag">MDD</span><span class="tag">biomarker</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43205290/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏥</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>系統性紅斑狼瘤女性患者不同認知狀態下的 task-evoked 腦血流動力學反應</h3>
+  <p class="journal-source">北京大學醫學雜誌</p>
+  <p>研究發現SLE-MCI組在言語流暢任務中的左DLPFC task-evoked HbO振幅和積分值顯著低於SLE-NC組和HCs，提示SLE患者的前額葉功能招募模式隨認知狀態變化，fNIRS作為SLE合併MCI的客觀腦功能評估工具。</p>
+  <div class="card-footer">
+    <span class="tag">SLE</span><span class="tag">MCI</span><span class="tag">fNIRS</span><span class="tag">DLPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43200740/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🤖</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>生成式因果檢驗橋接數據驅動模型與語言腦科學理論</h3>
+  <p class="journal-source">Nature neuroscience</p>
+  <p>提出生成式因果檢驗(GCT)框架，能從預測模型生成自然語言解釋大腦區域的語言選擇性，並驗證其神經生物學合理性，特別在前額葉皮質微區域，展示了LLM在連接數據科學與理論假設中的潛力。</p>
+  <div class="card-footer">
+    <span class="tag">generative AI</span><span class="tag">causal testing</span><span class="tag">prefrontal cortex</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43199526/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">😂</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>人際幽默欣賞中的有效連結性性別差異：目標性別的作用</h3>
+  <p class="journal-source">Biological psychology</p>
+  <p>研究發現女性相比男性表現出更正向的杏仁核調節效應，特別是在目標為異性時，而男性則表現出從 medial PFC 到 inferior frontal gyrus 的更正向連結，提示目標性別調節了性別差異，不同幽默類型對連結模式有獨特影響。</p>
+  <div class="card-footer">
+    <span class="tag">effective connectivity</span><span class="tag">humor</span><span class="tag">sex differences</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43198897/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💊</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>pramipexole 對獎賞回路功能連結的影響：與基線炎症的關聯</h3>
+  <p class="journal-source">Brain, behavior, and immunity</p>
+  <p>研究發現pramipexole未顯著改變 VS-vmPFC 連結，但高炎症組(CRP≥1 mg/L)在pramipexole處理組顯示更大的連結增加，而連結改善與 HDRS-6 得分改善呈負相關，提示炎症狀態可能調節 dopaminergic 信號對獎賞回路的影響。</p>
+  <div class="card-footer">
+    <span class="tag">pramipexole</span><span class="tag">reward circuitry</span><span class="tag">inflammation</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43198719/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>從早期雄激素暴露到成年情緒困擾：PMOS 大鼠模型的腦部發育中斷</h3>
+  <p class="journal-source">Brain research</p>
+  <p>研究發現早期雄激素暴露永久編碼神經內分泌電路，導致成年雌性大鼠出現抑鬱樣行為，並伴隨腦區特異性微膠質重塑，揭示了早期荷爾蒙環境對成年情緒脆弱性的腦部機制基礎。</p>
+  <div class="card-footer">
+    <span class="tag">androgen exposure</span><span class="tag">neuroinflammation</span><span class="tag">microglial remodeling</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43198645/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💊💧</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>單獨或聯用大環黴素、CBd或S-氯胺酮對抑鬱樣效應的快速和長效</h3>
+  <p class="journal-source">Journal of psychiatric research</p>
+  <p>研究證實大環黴素單獨或與CBd/S-氯胺酮聯用均具有快速抗抑鬱效應，特別是大環黴素聯用S-氯胺酮可防止且逆轉減少 sucrose preference，且可抵消S-氯胺酮的運動副作用，提供了快速抗抑鬱藥物的輔助治療策略。</p>
+  <div class="card-footer">
+    <span class="tag">doxycycline</span><span class="tag">antidepressant</span><span class="tag">CUS model</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43198421/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🛌</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>經顱直接電流刺激與臨床催眠治療不安腿綜合徵：個案報告</h3>
+  <p class="journal-source">The International journal of clinical and experimental hypnosis</p>
+  <p>個案報告顯示tDCS 與催眠的聯用可顯著降低 RLS  severity (85%) 和 unpleasantness (75%)，改善睡眠質量 (79%) 並降低焦慮 (67%)，提供了一種新穎的非侵入性治療方案。</p>
+  <div class="card-footer">
+    <span class="tag">tDCS</span><span class="tag">hypnosis</span><span class="tag">RLS</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43197910/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧪</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>午間乙醇暴露誘導的焦慮樣行為大鼠模型中小環黴素的抗焦慮效應</h3>
+  <p class="journal-source">Neuroscience letters</p>
+  <p>研究發現青少年間歇性乙醇暴露誘導的焦慮樣行為與 mPFC 中 TLR4/NF-κB/IL-1β 通路激活和微膠質反應有關，小環黴素處理可顯著緩解焦慮行為並恢復突览密度，透過抑制神經 inflammation 發揮治療效果。</p>
+  <div class="card-footer">
+    <span class="tag">minocycline</span><span class="tag">adolescent ethanol</span><span class="tag">mPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43193288/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💰</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>年齡與情緒智力調節社會公平神經敏感性與財務剝削易感性之關聯</h3>
+  <p class="journal-source">bioRxiv : the preprint server for biology</p>
+  <p>310名21-89歲成年人進行ultimatum game fMRI研究。發現財務剝削易感性與前額葉皮質對社會公平的反應相關，其中年齡調節腦外側前額葉啟動，情緒智力調節腦中側前額葉啟動。研究揭示社會語境整合情緒與個人特徵對金融決策脆弱性的神經基礎。</p>
+  <div class="card-footer">
+    <span class="tag">前額葉皮質</span><span class="tag">社會公平</span><span class="tag">財務決策</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42926427/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌿</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>成人≥50歲植物化學物與認知老化：過去十年長期干預證據</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>對16年期間的RCT meta-analysis。發現植物化學物（花青素、黃酮、レスベラトロール等）對流動記憶、執行功能、處理速度有小益效。較長干預（16-24週）及高風險參與者（MCI）顯示更一致改善。但認知測量標準化不足限制了確定性。</p>
+  <div class="card-footer">
+    <span class="tag">植物化學物</span><span class="tag">認知老化</span><span class="tag">meta-analysis</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215923/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>分子分型預測與監測飲食干預反應：MIND研究回溯分析</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>利用MIND膳食試驗532名參與者的血液 NMR 育儀光譜。發現6種代謝亞型，其中Cluster_2和Cluster_3顯較有利的代謝畫像。轉至健康亞型與較大體重減少及執行功能改善相關。分子分型可協助識別膲食干預的非應答者。</p>
+  <div class="card-footer">
+    <span class="tag">代謝分型</span><span class="tag">MIND飲食</span><span class="tag">執行功能</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43209907/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📱</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>久坐行為、執行功能與淤積負荷的關聯隨每日步數而異</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>127名平均74歲、戴Fitbit一週的參與者。發現久坐與注意力、工作記憶呈正相關，僅在每日步數≥7000時顯著。久坐與較低淤積負荷僅在步數≥7000時相關。步數具有保護作用，解釋了久坐與認知的正向關聯。</p>
+  <div class="card-footer">
+    <span class="tag">久坐行為</span><span class="tag">執行功能</span><span class="tag">淤積負荷</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215366/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🩸</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>結構化 versus 自主生活方式介入對主動脈‑頸動力學的影響：POINTER神經血管研究</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>471名平均68.1歲、61%女性的無認知障礙但有痴呆風險參與者。結構化介入顯著緩解主動脈僵硬、頸動徑增大、傳導係數增大，以及反射指數變化。雖然血管改善顯著，但與認知變化無顯著關聯。</p>
+  <div class="card-footer">
+    <span class="tag">主動脈頸動力學</span><span class="tag">結構化介入</span><span class="tag">認知功能</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43213202/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💓</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>結構化 versus 自主生活方式介入對自主神經功能的影響：POINTER神經血管支研</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>470名平均68.1歲、61%女性參與者。結構化介入顯著增加ALL BRS、Seq Vagal BRS、Sympathetic BRS、rMSSD、SDNN，減少LF/HF比值。自主神經功能改善雖顯著，但與認知變化無顯著關聯。</p>
+  <div class="card-footer">
+    <span class="tag">自主神經功能</span><span class="tag">結構化介入</span><span class="tag">心率變異度</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43212987/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💊</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>運動改善老年美洲退伍軍人嚴重記憶減退的執行功能：HBA1C的角色</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>44名平均70.6歲、91%男性aMCI患者。水陸與陸上中高強度運動比較。陸上運動改善set‑shifting和inhibitory control，且改善效果受HBA1C變化調節；水上運動改善inhibitory control，獨立於HBA1C。</p>
+  <div class="card-footer">
+    <span class="tag">運動介入</span><span class="tag">aMCI</span><span class="tag">葡萄糖代謝</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43210030/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>單次運動類型與劑量對ADHD執行功能之比較系統評述與貝葉斯劑量-響應網絡Meta分析</h3>
+  <p class="journal-source">Applied neuropsychology. Child</p>
+  <p>23項研究單次運動改善ADHD的inhibitory control (SMD=0.47)和cognitive flexibility (SMD=0.30)，無顯著影響working memory。cyclical exercise對inhibitory control效果最好 (SMD=0.62)；VR-based exercise對cognitive flexibility效果最好 (SMD=0.86)，峰值約100 MET‑min。</p>
+  <div class="card-footer">
+    <span class="tag">ADHD</span><span class="tag">單次運動</span><span class="tag">執行功能</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43190409/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📚</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>家庭社會經濟地位與家庭識字環境對閱讀理解的不同路徑：執行功能、口語語言與單詞辨識</h3>
+  <p class="journal-source">Acta psychologica</p>
+  <p>200名一年級兒童。家庭SES與執行功能相關，家庭HLE（共享與自主閱讀）與單詞辨識、口語語言相關。透過單詞辨識與口語語言間接影響閱讀理解。SES與HLE雖相關但非可互換，各自發揮不同角色。</p>
+  <div class="card-footer">
+    <span class="tag">閱讀理解</span><span class="tag">家庭背景</span><span class="tag">執行功能</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43216277/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🗣️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>審視認知儲備作為SES調節多語言利益的機制</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>高SES多語老年人在執行功能、語言、記憶和全球認知方面表現優異，而低SES組無此益處；海馬體積僅在低SES組與語言/全球認知相關，多語言並未調節脳-認知關係，表明結構性腦部指標單獨無法解釋SES多語言益處的潛在機制。</p>
+  <div class="card-footer">
+    <span class="tag">多語言</span><span class="tag">認知儲備</span><span class="tag">SES</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215943/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💓</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>脈壓、臨界效應及不同區域民族人群的認知障礙</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>每單位脈壓升高與記憶力分數下降0.032 SD及記憆力年降速加快相關，脈壓超過50 mmHg即顯著加速記憆力下降，無論收縮壓狀態如何，結果顯示脈壓可能是可修飾的認知衰退目標，早期干預對正常血壓個體尤為重要。</p>
+  <div class="card-footer">
+    <span class="tag">脈壓</span><span class="tag">認知障礙</span><span class="tag">循證醫學</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215867/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👨‍👩‍👧‍👦</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>社經地位對認知的代際影響：生物鐘 epigenetic 年齡調節角色</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>低親代SES與子代認知成績較差，特に語言測量，通過DNAm年齡加速部分中介此關聯，但在拉丁裔參與者中效應消失，發現表明社會劣勢可透過生物標記跨世代嵌入，但DNAm計量在拉丁裔族群之效用受限。</p>
+  <div class="card-footer">
+    <span class="tag">代際</span><span class="tag"> epigenetic</span><span class="tag">SES</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215852/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">😰</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>心理風險因子與痴呆：以Wisconsin Registry for Alzheimer&#039;s Prevention為例</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>不良成年生活事件和不良童年經驗與執行功能及 verbal learning performance顯著負相關，且與憂郁症狀呈正相關，當考慮憂郁症影響時，結果具有爭議性，需要進一步研究，提示壓力因子在認知衰退中扮演複雜角色。</p>
+  <div class="card-footer">
+    <span class="tag">心理風險</span><span class="tag">痴呆</span><span class="tag">老化</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215799/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🩸</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>腦血流動力學與認知功能的關聯：Pointer-Neurovascular Study橫截面分析</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>較高的增益值（反映腦血管調節功能受損）與較差的全球認知顯著相關，較好的腦血管調節與較佳認知結果相關，發現顯示腦血管調節功能可能是預防認知衰退的可行目標。</p>
+  <div class="card-footer">
+    <span class="tag">腦血流</span><span class="tag">認知功能</span><span class="tag">老年人</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215727/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🗣️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>在語言多元的黎巴嫩背景下，多語言與老年人的認知功能關係</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>多語言在記憶、語言、定向和執行功能方面顯著相關，講話語言越多認知益處越大，在低資源環境中識別多語言作為潛在保護因子，發現 multilingualism 具有大Magnitude associations with better cognitive performance。</p>
+  <div class="card-footer">
+    <span class="tag">多語言</span><span class="tag">認知功能</span><span class="tag">黎巴嫩</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215703/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>語義變異型原發性漸進性失語症中的認知儲備與腦-認知演變</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>認知儲備透過教育和職業層級調節灰質體積與語義檢索的關聯，高認知儲備個體在灰質體積較低時基線表現較好，但隨病程進展出現語義檢索更快下降，發現認知儲備主要影響受疾病影響最大的語義領域。</p>
+  <div class="card-footer">
+    <span class="tag">認知儲備</span><span class="tag">痴呆</span><span class="tag">失語症</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215598/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌪️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>VIP項目中的早生活執擾與晚年認知的暴露與時間關聯性</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>早 life fear of injury/kill與視空間能力降低相關，早 adulthood fear與記憶降低相關，早 adulthood sleep deprivation與語言與執行功能降低相關，結果顯示特定暴露和時間段與晚年認知有特定關聯，生命全程逆境影響認知老化。</p>
+  <div class="card-footer">
+    <span class="tag">早生活逆境</span><span class="tag">認知功能</span><span class="tag">越南裔美國人</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215582/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">☢️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>敏感神經內分泌途徑連環境毒物與主觀認知衰退</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>非二噁雜斑樓巴諾雙氯聯苯濃度與皮質醇覺醒反應遲滯和主觀認知衰退顯著正相關，HPA軸調節在環境毒物影響認知中扮演調節角色，結果支持壓力敏感途徑作為環境影響認知脆弱性的早期機制。</p>
+  <div class="card-footer">
+    <span class="tag">環境毒物</span><span class="tag">HPA軸</span><span class="tag">主觀認知衰退</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215578/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌾</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>童年農村性與認知儲備</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>童年農村性與晚年認知儲備無顯著直接關聯，但教育與農村性之間存在顯著互作：大學學歷在非農村 childhood 中提升執行功能儲備，但在農村 childhood 中無顯著效果，結果支持教育益處因早期環境而異。</p>
+  <div class="card-footer">
+    <span class="tag">童年農村性</span><span class="tag">認知儲備</span><span class="tag">教育</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215522/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🚶</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>男女行走速度與腦健康結果的差異：來自福斯米安心臟研究</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>研究揭示男女在行走速度與認知、抑鬱、中風及痴呆關聯上的顯著差異。男性較慢的快走速度與中風風險相關，而女性較慢的快走速度與認知下降和痴呆風險相關。結果支持性別特定的步行規範以改善認知風險評估。</p>
+  <div class="card-footer">
+    <span class="tag">行走速度</span><span class="tag">性別差異</span><span class="tag">痴呆風險</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215483/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📚</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>代際教育與老年認知：黎巴嫩晚年學習、認知與衰老研究證據</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>研究發現個人自身的教育程度與父母的教育程度均與所有認知域（記憶、執行功能、語言、定向）呈正相關。結果支持代際教育作為中東地區認知測驗表現的重要貢獻因素。</p>
+  <div class="card-footer">
+    <span class="tag">代際教育</span><span class="tag">認知儲備</span><span class="tag">低中所國家</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215480/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>心血管風險與APOE ε4共同放大特定認知領域下降：東南亞BIOCIS研究證據</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>CAIDE評分與所有認知域呈負相關，APOE ε4狀態顯著調節MoCA和情景記憶的下降。結論指出心血管風險與APOE ε4的協同作用隨年齡遞增，特別影響記憶和處理速度，提倡整合遺傳與心血管評估以實現精準預防。</p>
+  <div class="card-footer">
+    <span class="tag">APOE ε4</span><span class="tag">心血管風險</span><span class="tag">認知下降</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215363/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>靶向 tauopathies 易感腦回路的精準 RNA 治療</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>研究證實在 tauopathy 小鼠模型中，在症狀出現後期的前額葉特定 tau 降低可完全復原 novel object recognition task 的認知缺陷，而丘腦體 tau 降低則可預防運動協調缺陷，支援了電路特異性 tau 減少作為 tauopathies 精準治療策略的可行性。</p>
+  <div class="card-footer">
+    <span class="tag">RNA therapy</span><span class="tag">circuit-specific tau reduction</span><span class="tag">prefrontal cortex</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43213185/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>MCS引起的輕度認知障礙患者經顱磁刺激對認知功能的多網路比較研究</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>研究證實經顱磁刺激可顯著改善CSVD-MCI患者的一般認知和顯記憶功能，透過強化白質網絡的配 assortativity coefficient以及Co分類網絡中的節點屬性變化，提供經顱磁刺激作為CSVD-MCI早期干預的生物學證據。</p>
+  <div class="card-footer">
+    <span class="tag">rTMS</span><span class="tag">CSVD-MCI</span><span class="tag">white matter networks</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43211102/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">♀️♂️</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>性別特異性有氧運動對大腦健康的路徑：從實驗室到病床的免疫和血管反應檢視</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>研究發現雄性和雌性在有氧運動對認知功能的益處上存在顯著差異，雌性在執行功能獲得更大提升，且運動誘導的細胞因子譜徵在性別、腦區和運動劑量上均表現出差異，進一步揭示了性別在運動介入大腦健康中的關鍵作用。</p>
+  <div class="card-footer">
+    <span class="tag">aerobic exercise</span><span class="tag">sex differences</span><span class="tag">BDNF</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43210475/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💪</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>更年期與力量訓練對大腦健康研究（SMART Brain）</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>9個月 progressive resistance training 顯著改善中年女性的 episodic memory 和 set-shifting 執行功能，其中 perimenopausal females 見益於 episodic memory，early postmenopausal females 見益於 executive functions，且對 left DLPFC 的 task-induced 活化有特異性改善，證實了 reproductive stage-specific exercise responsiveness。</p>
+  <div class="card-footer">
+    <span class="tag">resistance training</span><span class="tag">menopause</span><span class="tag">executive function</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43210430/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👁️‍🗨️</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>人類前額葉整合感知經驗的獨特特徵</h3>
+  <p class="journal-source">The Journal of neuroscience</p>
+  <p>研究揭示前額葉在感知整合中的關鍵角色，其中 vmPFC 追踪雙重特徵（色彩與運動）的距離，而 perirhinal cortex 則在單一特徵改變時表現重複抑制，證實了前額葉與後腦區之間在感知整合上的分工分佈。</p>
+  <div class="card-footer">
+    <span class="tag">prefrontal cortex</span><span class="tag">perceptual integration</span><span class="tag">vmPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43206130/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🐀</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>產前應激通過腦 ventral hippocampus 胚胎後 offspring  galanin type 2 receptor 的表觀遺傳 repression 誘導抑鬱樣行為</h3>
+  <p class="journal-source">Molecular psychiatry</p>
+  <p>研究證實產前應激誘導後代抑鬱樣行為的關鍵機制涉及 ventral hippocampus 中GALR2 的表觀遺傳 repression，透過促進 DNA methylation 導致基因表達下調，提供了壓力相關情緒障礙的潛在治療靶點。</p>
+  <div class="card-footer">
+    <span class="tag">prenatal stress</span><span class="tag">epigenetics</span><span class="tag">GALR2</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43199634/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>通過 Npas4 恢復導致cri du chat syndrome 瑞茲的突觋和行為缺陷</h3>
+  <p class="journal-source">Molecular and cellular neurosciences</p>
+  <p>研究證實Npas4 在 medial prefrontal cortex 中顯著下調，Npas4 overexpression 可恢復突觋功能並改善 CdCS 模型 rats 的行為缺陷，顯示 Npas4-Grin1 通路可能是 CdCS 病理機制的關鍵組成部分。</p>
+  <div class="card-footer">
+    <span class="tag">Npas4</span><span class="tag">CdCS</span><span class="tag">mPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43198727/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📊</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>老年人不同認知能力下降的腦基質廣泛 glycopeptiforms 分析</h3>
+  <p class="journal-source">Neurology</p>
+  <p>研究識別出366個去世研驗者的DLPFC中有8種糖基化和8種糖化 glycopeptiforms 與特定認知能力下降相關，特別是糖化標記與工作記憶和 episodic memory 下降最密切相關，提供了認知衰老的潛在生物標記。</p>
+  <div class="card-footer">
+    <span class="tag">glycoproteomics</span><span class="tag">cognitive decline</span><span class="tag">DLPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43198013/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🎯</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>定量、評估、讀出、治療：精神醫學電路精準治療的分框架</h3>
+  <p class="journal-source">Biological psychiatry</p>
+  <p>提出 DART 框架用於精神醫學電路精準治療，闡述了從電路定位、功能評估、讀出到治療四個 stages 的流程，特別應用於 frontostriatal 和 limbic circuits，強調個體差異對治療目標的重要性。</p>
+  <div class="card-footer">
+    <span class="tag">circuit therapeutics</span><span class="tag">DART framework</span><span class="tag">psychiatry</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43186718/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">⚡</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>錯誤證據累積何時啟動？解碼整腦活動模式以在大規模 EEG 研究中預測錯誤</h3>
+  <p class="journal-source">Human brain mapping</p>
+  <p>研究證明錯誤相關信息在主觀回應前即已從整腦活動模式中解碼，顯示錯誤證據累積早在 motor execution 之前開始，前額葉和前扣帶皮質可能參與錯誤監控網絡。</p>
+  <div class="card-footer">
+    <span class="tag">error evidence</span><span class="tag">EEG</span><span class="tag">DLPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43170257/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">⚡</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>急性MDMA改變小腦-邊緣系統振盪從低頻到Gamma同步</h3>
+  <p class="journal-source">ACS chemical neuroscience</p>
+  <p>小鼠急性MDMA處理抑制delta-beta1低頻功率，增強NAc、mPFC、dHP的Gamma1（30-45Hz）同步。發現mPFC/dHP→NAc的delta帶方向性通信增強，NAc→mPFC和NAc→dHP的Gamma1帶通信增強。研究闡明了MDMA如何重塑跨腦區的頻率特異性神經通訊。</p>
+  <div class="card-footer">
+    <span class="tag">MDMA</span><span class="tag">腦電振盪</span><span class="tag">神經通訊</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43138150/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📊</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>InLife：協調隨機對照試驗的回憶功能與執行功能認知測試</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>13項試驗貢獻11,190名參與者的個人數據。採用潛變項模型與項目銀標法，成功建立統一的回憶功能與執行功能和諧分數。顯示了跨試驗協調認知測量的可行性，為生活方式干預研究提供了統一的量具。</p>
+  <div class="card-footer">
+    <span class="tag">認知測試協調</span><span class="tag">項目銀標</span><span class="tag">生命週期研究</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215661/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🚶</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>終身體力活動對最高年齡老人的認知影響</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>178名平均87.7歲的 cognitively healthy oldest-old。發現當前中等強度活動與語言表現相關，當前劇烈活動與全球認知、回憶功能、NIH Toolbox composite相關。晚年 moderate PA 也與NIH Toolbox表現相關。早中期活動與當前認知無顯著關聯。</p>
+  <div class="card-footer">
+    <span class="tag">終身體力活動</span><span class="tag">最高年齡老人</span><span class="tag">認知軌跡</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215759/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏥</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>年度健康檢查與認知功能軌跡分析：NHATS與Medicare連結數據</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>1:1傾向分數匹配分析3,030名受益人。AWV group memory score每年下降0.1518，non‑AWV group額外下降0.058，顯示AWV與較慢的記憶力下降相關。五年後記憶與定向仍維持顯著差異。</p>
+  <div class="card-footer">
+    <span class="tag">年度健康檢查</span><span class="tag">認知軌跡</span><span class="tag">記憶衰退</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215652/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>抑鬱症調節下垂體血管認知障礙運動對認知功能的效果</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>89名平均74.2歲、55%女性SVCI患者。12個月moderate‑intensity progressive resistance training或light‑intensity balance and tone。抑鬱症顯著調節BAT但不調節PRT對DSST（執行功能測試）的效果，低抑鬱BAT組DSST分數最高。</p>
+  <div class="card-footer">
+    <span class="tag">抑鬱症</span><span class="tag">運動介入</span><span class="tag">血管性認知障礙</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215485/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">😴</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>睡眠作為運動誘認知改善的調節因子：IGNITE試驗二次分析</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>644名平均69歲、71%女性認知正常、體慾不足老年人。基準睡眠變項（WASO、睡眠潛時）調節運動效果。WASO&lt;55min時，運動改善EF/專注控制優於拉伸；WASO&gt;55min時兩者相似。睡眠潛時&gt;30min時，拉伸改善處理速度優於運動。</p>
+  <div class="card-footer">
+    <span class="tag">睡眠</span><span class="tag">運動介入</span><span class="tag">認知功能調節</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43213015/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏥</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>心臟康復後輕度認知功能障礙患病率及變化：前瞻性觀察研究</h3>
+  <p class="journal-source">Rehabilitacion</p>
+  <p>75名心臟康復患者。基線MCI患病率54.7%，8週後顯著降至42.7%。運動能力與握力顯著改善，MoCA總分整體+0.5分，基線MCI組改善+2.1分。體能增益與腰圍減少與執行功能、注意力改善相關。</p>
+  <div class="card-footer">
+    <span class="tag">心臟康復</span><span class="tag">MCI</span><span class="tag">認知復健</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43205830/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👣</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>社區老年人Timed Up and Go Test估算誤差的相關因子</h3>
+  <p class="journal-source">Journal of geriatric physical therapy (2001)</p>
+  <p>310名平均75.3歲、80.6%女性老年人。年齡、對跌倒的恐懼、TMT‑B表現差均與估算誤差相關。估算誤差反映年齡、執行功能與心理因素，作為跌風險的補充篩選工具。</p>
+  <div class="card-footer">
+    <span class="tag">估算誤差</span><span class="tag">Timed Up and Go</span><span class="tag">跌倒風險</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43202860/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👶</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>第一次媽媽媽身心協調性障礙產婦的幸福感</h3>
+  <p class="journal-source">Journal of health psychology</p>
+  <p>297名first‑time mothers比較有與無疑似DCD者。DCD組產後抑鬱症顯著較高，母hood滿意度顯著較低。抑鬱症完全中介DCD與母hood滿意度的關係。凸顯產後期為神經多樣性母親的脆弱時期。</p>
+  <div class="card-footer">
+    <span class="tag">產後</span><span class="tag">發展協調障礙</span><span class="tag">母親幸福感</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43219348/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">😴</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>多維度睡眠健康與老年人的認知功能相關性</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>社區老年人多維度睡眠健康得分與注意力、視空間能力和執行功能顯著相關，睡眠時長、效率、中點及其變異性皆為重要組成部分，該研究強調不同睡眠成分對獨立及互動效應對認知的重要性，可能透過腦血管或腦液清除機制影響阿茲海默病風險。</p>
+  <div class="card-footer">
+    <span class="tag">睡眠健康</span><span class="tag">認知功能</span><span class="tag">老年人</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215969/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏥</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>醫院接受感染與老年認知功能的 雙向關聯性</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>先前的醫院感染與較差的一般認知和執行功能相關，執行功能較差也預測未來病毒感染（包括COVID-19）風險升高，顯示感染與認知功能呈雙向影響，特別是執行功能在感染風險與認知衰退間扮演關鍵角色。</p>
+  <div class="card-footer">
+    <span class="tag">感染</span><span class="tag">認知功能</span><span class="tag">老年人</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215951/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🎓</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>教育作為印度大腦結構完整性與認知功能關聯的效應修飾子</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>無教育組的大腦總灰質體積與一般認知、執行功能的正向關聯顯著強於有教育組，顯示教育可能透過認知儲備機制緩衝大腦結構損傷的認知影響，發現調節項未達顯著水準但分層分析結果支持認知儲備假說。</p>
+  <div class="card-footer">
+    <span class="tag">教育</span><span class="tag">大腦結構</span><span class="tag">認知儲備</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215932/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📚</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>一年級教育質量與至少90歲個體的晚年認知</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>一年級時的指導天數和出席率與80年後的執行功能和語義記憶顯著正相關，教育質量在極老年階段仍具持續效應，顯示早期教育質量對晚年認知韌性具有長期保護作用。</p>
+  <div class="card-footer">
+    <span class="tag">教育質量</span><span class="tag">極老年</span><span class="tag">認知韌性</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215797/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💤</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>印度老年人的認知功能預測後續睡眠質量但反之則不然</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>較高的基線認知功能預測隨訪時的較好睡眠質量，關係是單向的，在男性中顯著，並在方向域（定向、記憶）中變化，女性方面則以語言/流暢度、記憶和視空間能力為預測因子，結果支持認知健康對睡眠健康的重要性。</p>
+  <div class="card-footer">
+    <span class="tag">認知功能</span><span class="tag">睡眠質量</span><span class="tag">印度</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215716/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔥</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>野火細懸浮顆粒物長期暴露與晚年認知衰減的關聯</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>野火來源PM0.1長期暴露與 verbal episodic memory 和 executive function 衰減顯著相關，結果顯示野火煙塵是認知衰退的新興威脅，僅Wildfire Urban Interface PM0.1顯示顯著影響，生物質燃燒PM0.1無顯著關聯。</p>
+  <div class="card-footer">
+    <span class="tag">空氣污染</span><span class="tag">認知衰減</span><span class="tag">野火</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215675/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💊</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>抗膽硫菲負擔與社區老年人的認知障礙關聯性</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>抗膽硫菲負擔增加與記憶（即時/延遲免想）及注意力（倒數字測驗）顯著相關，女性對抗膽硫菲藥物更敏感，8年隨訪證實抗膽硫菲藥物與記憶及注意力下降有關，建議處方時需權衡認知風險。</p>
+  <div class="card-footer">
+    <span class="tag">抗膽硫菲</span><span class="tag">認知障礙</span><span class="tag">老年人</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215656/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💉</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>動脈老化軌跡與MESA研究12年認知衰退的關聯性</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>早期加速型動脈硬化軌跡與全球認知和執行功能衰退風險顯著增加，僅早期加速型S-PWV軌跡驅動CASI下降，結果提示結構性動脈 stiffening 是認知衰退的風險因子，與LD-PWV相比S-PWV具有更強預測意義。</p>
+  <div class="card-footer">
+    <span class="tag">動脈老化</span><span class="tag">認知衰退</span><span class="tag">多 ethnic</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215643/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📉</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>中年加速認知衰減的畫像與預測因子</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>目前吸煙、重度飲酒、糖尿病、憂鬱症以及少於高中學歷為中年加速認知衰減的修飾因子，AD生物標記（p-tau217, NfL）與衰減相關，結果強調中年作為認知衰退的關鍵窗口期的重要性。</p>
+  <div class="card-footer">
+    <span class="tag">中年</span><span class="tag">認知衰減</span><span class="tag">生活習慣</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215610/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💎</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>卓越記憶老年人的遺傳、神經解剖與病理特徵</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>卓越記憶老年人（80+）APOE-4頻率較低、APOE-2頻率較高，與較少的AD和非AD病理變化相關，發現生物學機制可能贡獻 oldest-old age的認知韌性。</p>
+  <div class="card-footer">
+    <span class="tag">卓越記憶</span><span class="tag">APOE</span><span class="tag">認知韌性</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215581/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🖊️</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>數位認知測驗的 overt  versus non‐overt 單元：與紙筆測驗的關聯</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>數位測驗中「思考時間」而非「筆跡時間」與紙筆測驗的語言和記憶表現顯著相關，結果表明數位時間基礋測量反映神經認知資源調配的效率，可能有助於偵渋早期血管與痴呆相關疾病。</p>
+  <div class="card-footer">
+    <span class="tag">數位測驗</span><span class="tag">紙筆測驗</span><span class="tag">認知評估</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215573/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">😢</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>不良童年經驗與痴呆風險、神經影像與認知結論：憂郁調節作用</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>ACE劑量-反應關聯痴呆風險，憂郁症部分中介ACE與認知衰減關聯，次阈值憂郁症中介4.5% ACE-痴呆關聯，結果提示終身處理憂郁對ACE負面健康影響至關重要。</p>
+  <div class="card-footer">
+    <span class="tag">不良童年經驗</span><span class="tag">痴呆風險</span><span class="tag">憂郁症</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215571/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏥</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>年齡相關認知結論中中風和血管危險因子的中介作用</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>中風/血管危險因子中介約28% baseline認知與年齡關聯，35% follow-up認知與年齡關聯，調整 baseline 後中介效應降至11.9%，結果提示血管路徑是年齡相關認知衰減的潛在可修飾因子。</p>
+  <div class="card-footer">
+    <span class="tag">中風</span><span class="tag">血管危險因子</span><span class="tag">認知衰退</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215530/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🚫</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>中年種族化不平等與黑人/非洲裔美國老年人的後續認知衰減</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>中年社區暴露指標與後期認知衰減無顯著關聯，結果提示縣一級暴露度量可能缺乏捕捉個人級暴露的精確度，需要更精細的個人級暴露評估。</p>
+  <div class="card-footer">
+    <span class="tag">社區暴力</span><span class="tag">認知衰減</span><span class="tag">種族不平等</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215518/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>社交互動與認知關聯的性別特異性：未受損老年個體研究</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>研究發現社交網絡規模在男性中與皮質醇水平降低相關，而在女性中則與社會支持增加相關。男性較大社交網絡與更好的注意力和執行功能相關，而女性則較小海馬體積和較差的情景記憶。結果凸顯推廣社交活動時需考慮性別差異。</p>
+  <div class="card-footer">
+    <span class="tag">社交參與</span><span class="tag">性別差異</span><span class="tag">海馬體積</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215516/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">❤️</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>心腎代謝綜合症與認知下降：多區域長itudinal研究與神經影像發現</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>CKM症狀越晚，全球認知下降速度越快，特別影響注意力、執行功能和語言。神經影像顯示晚期CKM與白質高信號病灶增加相關。早期預防CKM進展對維持認知健康至關重要。</p>
+  <div class="card-footer">
+    <span class="tag">CKM症候群</span><span class="tag">認知下降</span><span class="tag">神經影像</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215508/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👂👁️</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>雙重感官損傷與老年認知表現：北愛爾蘭研究</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>雙重感官損傷（聽力與視力同時受損）與多個認知領域（視空間、定向、執行功能、語言、全球認知）表現較差密切相關。DSI患者患MCI風險約為正常人的2倍，佔MCI病例的10.5%，強調了處理雙重感官缺陷以減低痴呆風險的重要性。</p>
+  <div class="card-footer">
+    <span class="tag">雙重感官損傷</span><span class="tag">認知障礙</span><span class="tag">MCI風險</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215448/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📊</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>種族別心代謝風險因素流行病學是否解釋了認知表現差異？非裔與白 females 研究</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>非裔女性在記憶、執行功能、處理速度和語言測驗中得分顯著低於白人女性。消除糖尿病可改善非裔女性的處理速度，消除高血壓可改善其執行功能和語言表現，顯示針對性的心代謝風險因素管理可減少種族與性別認知差距。</p>
+  <div class="card-footer">
+    <span class="tag">種族差異</span><span class="tag">心代謝風險</span><span class="tag">認知差距</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215443/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🩺</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>低成本神經認知測驗在尼日利亞早期阿爾茲海默檢測的文化適配與驗證</h3>
+  <p class="journal-source">Alzheimer&#039;s &amp; Dementia</p>
+  <p>研究開發了一種文化適配的低成本神經認知測驗 batterie，敏感度92%與特異度85%，在低教育組別中優於標準MoCA。文化項目（如市場砍價任務）顯著改善執行功能得分，為低中所地區的痴呆篩檢提供了重要工具。</p>
+  <div class="card-footer">
+    <span class="tag">文化適配</span><span class="tag">低成本測驗</span><span class="tag">MCI篩檢</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43215391/" target="_blank">PubMed →</a>
+  </div>
+</div></div>
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">其他</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">18</span>
+    </div><div class="topic-row">
+      <span class="topic-name">流行病學研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:61%"></div></div>
+      <span class="topic-count">11</span>
+    </div><div class="topic-row">
+      <span class="topic-name">臨床研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">9</span>
+    </div><div class="topic-row">
+      <span class="topic-name">基礎研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:44%"></div></div>
+      <span class="topic-count">8</span>
+    </div><div class="topic-row">
+      <span class="topic-name">機制研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:39%"></div></div>
+      <span class="topic-count">7</span>
+    </div><div class="topic-row">
+      <span class="topic-name">藥物治療</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+      <span class="topic-count">3</span>
+    </div><div class="topic-row">
+      <span class="topic-name">觀察性研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:17%"></div></div>
+      <span class="topic-count">3</span>
+    </div><div class="topic-row">
+      <span class="topic-name">行為神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">分子研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">方法論研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">方法學研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:11%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">創傷修復</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">代謝與認知</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">社會認知</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">性別與代謝</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">運動介入</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經調節</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">分子機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經調節機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">精準醫療</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">基礎與臨床研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">社會神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">生理研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">環境醫學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">隊列研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">Cross-sectional study</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">干預研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+      <span class="topic-count">1</span>
+    </div></div>
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">前額葉創傷</span><span class="keyword">橘素</span><span class="keyword">空間學習</span><span class="keyword">2型糖尿病</span><span class="keyword">反覆低血糖</span><span class="keyword">前額葉功能</span><span class="keyword">fNIRS</span><span class="keyword">面部識別</span><span class="keyword">標籤效應</span><span class="keyword">視覺專長</span><span class="keyword">性別差異</span><span class="keyword">代謝脆弱性</span></div></div>
+
+  
+  <div class="link-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy me a coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dlpfc-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
