@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DLPFC Research &middot; 前額葉皮質文獻日報 &middot; 2026年12月24日</title>
+<meta name="description" content="2026年12月24日 前額葉皮質文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .link-banner { margin-top: 16px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-banner + .link-banner { margin-top: 12px; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DLPFC Research &middot; 前額葉皮質文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月24日（週四）</span>
+        <span class="badge badge-count">📊 15 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日共收錄 15 篇前額葉皮質相關文獻，涵蓋多個研究領域。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#1</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>我們如何調節他人的社交疼痛感知：認知重評與行為模擬的相位特異性神經相關性</h3>
+  <p class="journal-source">Journal of Intelligence &middot; How We Regulate Vicarious Social Pain Perception: Phase-Specific Neural Correlates of Cognitive Reappraisal and Action Simulation.</p>
+  <p>研究比較了認知重評與行為模擬作為調節他人社交疼痛的策略。兩者均能降低疼痛評估，但認知重評產生更大幅度的降低，而行為模擬後反應更快。經過相位分析發現，兩種策略在調節階段有部分重疊的顴葉Activation，而在重評階段則顯示認知重評誘發的左上額葉激活強於行為模擬。研究還發現行為模擬階段中顴葉-顳顴溝連接強度與評估階段顴葉-杏仁核連接的變化相關，識別出行為模擬作為認知重評之補充的行為導向調節策略。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Healthy participants</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Cognitive reappraisal and action simulation</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Watching condition</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Social pain ratings and neural activity</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">社交疼痛</span><span class="tag">認知重評</span><span class="tag">行為模擬</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43238589/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#2</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>顫核：支撐目標導向行為的皮質與亞皮質網絡</h3>
+  <p class="journal-source">Cells &middot; Nucleus Reuniens: Cortical and Subcortical Networks Supporting Goal-Directed Behavior.</p>
+  <p>綜述了顫核（核 reuniens）在連接海馬與前額葉皮質中扮演的角色。文章提出了一個統一假設，認為顫核整合情境與情感信息以指導刺激-反應關聯的選擇或抑制與當前環境不符的行為。顫核不僅是海馬與前額葉之間雙向資訊轉移的關鍵樞紐，亦與下丘腦邊緣結構密切相關，在目標導向行為、記憶檢索、行為靈活性與情緒調節中發揮核心功能。調節顫核活動可能導致與海馬-前額葉功能失調相關的認知情緒症狀。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">General review</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Nucleus reuniens function</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">N/A</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Role in goal-directed behavior and emotional-cognitive processes</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">顫核</span><span class="tag">海馬-前額葉</span><span class="tag">目標導向行為</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43238202/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#3</span>
+    <span class="emoji-icon">💊</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>以ISRIB靶向抑制整合應激反應可預防糖尿病誘導小鼠的認知損傷</h3>
+  <p class="journal-source">Behavioural brain research &middot; Targeted Inhibition of Integrated Stress Response with ISRIB Prevents Cognitive Impairment in Streptozotocin-induced Diabetic Mice.</p>
+  <p>研究在糖尿病小鼠模型中發現，整合應激反應（ISR）在腦前葉中過度啟動與認知障礙和突觸功能異常有關。藥理調節ISR與ISRIB導致多項認知行為測驗表現改善，其益處與ISR信號減弱和腦前葉突觸蛋白水平保存有關，雖不伴隨系統代謝改善，顯示ISRIB作為代謝性認知障礙之潛在乙治療干預手段具可能性。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Diabetic mice</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">ISRIB pharmacological modulation</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Vehicle or control</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Cognitive performance and ISR signalling in mPFC</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">整合應激反應</span><span class="tag">ISRIB</span><span class="tag">糖尿病認知功能</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43234348/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#4</span>
+    <span class="emoji-icon">🔥</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>創後應激障礙的神經炎症：從外周免疫激活到中樞電路重塑</h3>
+  <p class="journal-source">Biological psychiatry. Cognitive neuroscience and neuroimaging &middot; Neuroinflammation in Post-Traumatic Stress Disorder: from Peripheral Immune Activation to Central Circuit Remodeling.</p>
+  <p>綜述了PTSD中神經炎症的病理鏈連：外周免疫亂觸發血脈屏障斷裂，誘發膠質細胞與星形膠細胞過度激活，隨後導致突觸損傷與顱骨-海馬-額葉皮質迴路重塑，最終產生核心症狀。文章整合了功能成像、單細胞轉錄組學與動物模型，界定了七條主要炎症信號軸，並提供了一個從外周到中樞再到迴路的統一框架，指明了包括NLRP3、NF-κB和JAK-STAT在內的治療目標，雖面臯冗餘性、血脈屏障攝取性與炎症异質性等挑戰，但為精準抗炎療法提供了路線圖。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">PTSD patients</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Review of neuroinflammatory mechanisms</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">N/A</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Unified peripheral-to-central-to-circuit framework</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">PTSD</span><span class="tag">神經炎症</span><span class="tag">額葉皮質</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43234193/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#5</span>
+    <span class="emoji-icon">🚶</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>踏步訓練對多發性硬化症皮質活性、雙任務表現與疲勞的影響</h3>
+  <p class="journal-source">Journal of neurologic physical therapy : JNPT &middot; Impact of Treadmill Training on Cortical Activity, Dual-Task Performance, and Fatigue in Multiple Sclerosis.</p>
+  <p>研究評估了6週結構化踏步訓練對多發性硬化症患者在單任務行走與雙任務行走（含數字倒數）中顳前葉血流動力學反應的修飾作用。訓練後，患者在所有行走情境下顳前葉氧合血紅素水平上升，雙任務行走第三段的下降消失。訓練還改善行走速度、雙支撐時間與認知表現，以及減少總體與身體疲勞。更高的顳前葉活動與疲勞減少顯著相關，證明踏步訓練可將顳前葉血流動力學模式轉向較不費力的狀態，同時改善運動與認知功能。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">People with multiple sclerosis</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">6-week supervised treadmill training</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">N/A (within-subject pre-post)</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">PFC hemodynamic response, dual-task performance, and fatigue</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">踏步訓練</span><span class="tag">多發性硬化症</span><span class="tag">顳前葉</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43233398/" target="_blank">閱讀原文 →</a>
+  </div>
+</div></div>
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💔</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>破碎的鏡子：透過顳側葉角度檢視PTSD中的道德傷害與社會處理</h3>
+  <p class="journal-source">European journal of psychotraumatology</p>
+  <p>研究探討了PTSD中道德傷害的神經基礎，發現PTSD患者在回憶道德傷害記憶時，與直接視線接觸相比，顳側葉與前額葉之間的功能連接顯著降低。PTSD組表現出顳側葉與後預設模式網絡區域的連接增強，而連接強度的弱化與解離症狀及PTSD嚴重程度相關。發現顳側葉作為跨網絡樞紐，其功能受損可能限制社會語境與道德記憶的整合，成為未來治療研究的潛在目標。</p>
+  <div class="card-footer">
+    <span class="tag">PTSD</span><span class="tag">道德傷害</span><span class="tag">顳側葉</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43237297/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🛡️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>早期創傷壓力青少年的韌性神經簽名：基於人群的腦成像研究</h3>
+  <p class="journal-source">Journal of the American Academy of Child and Adolescent Psychiatry</p>
+  <p>在大規模人群樣本中探討早期創傷壓力（ELS）下的韌性。發現韌性與右側腹狀神經節體積以及右側腹媚腦前葉皮質面積呈正相關。額葉相關的皮質面積變異也與韌性相關，顯示獎賞相關與執行功能相關的腦區在青少年階段也與韌性相關，雖額外的後額葉皮質區域可能對適應性功能有貢獻。</p>
+  <div class="card-footer">
+    <span class="tag">早期創傷壓力</span><span class="tag">韌性</span><span class="tag">腦構象</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43234341/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🎮</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>遊戲成癮與冰毒使用障礙中的社交互動神經相關：fNIRS 體內掃描研究</h3>
+  <p class="journal-source">NeuroImage</p>
+  <p>比較了遊戲成癮、冰毒使用障礙與健康對象在合作與競爭社交任務中的腦活動與連接模式。結果發示冰毒組在競爭任務中勝率更高，而遊戲成癮組展現出更強的媚腦前葉-顳側葉連接。競爭情境下，冰毒雙體之間的左側側顳葉前 cortical 互腦同步性顯著高於其他組別。發現各組別間在社會互動中的皮質激活、內腦連接與互腦同步性呈現 group-related pattern，提供了個體與人際神經過程的補充視角。</p>
+  <div class="card-footer">
+    <span class="tag">成癮</span><span class="tag">社會互動</span><span class="tag">fNIRS</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43234080/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👁️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>注意力闸控獎賞調節短期視支配性塑性</h3>
+  <p class="journal-source">NeuroImage</p>
+  <p>研究探討獎賞如何調節成年人的短期視支配性可塑性。發現獎賞僅在任務相關時增強可塑性，當獎賞與任務脫鉤時效應消失。fMRI顯示獎賞相關激活發生在腹媚腦前葉與眼前野，而關鍵發現是兩者的磁刺激均能消除獎賞效應，證明獎賞透過注意力控制間接影響視覺可塑性，而非直接調節。這項研究識別出注意力作為獎賞信號塑視覺重塑的門檻。</p>
+  <div class="card-footer">
+    <span class="tag">獎賞</span><span class="tag">視支配性</span><span class="tag">注意力控制</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43234079/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>兒童ADHD的腦部變化：結構與功能磁振成像研究綜述</h3>
+  <p class="journal-source">Psychiatry research. Neuroimaging</p>
+  <p>系統綜述了ADHD兒童的腦成像文獻。早期meta-analyses發現全腦體積減少3-4%，最 robust 效應在小腦與額葉皮質，而大型人群研究發現經修正後效應尺度較小。功能成像顯示前側腦-基底節迴路與預設模式網絡有 atypical activation，扩散 tensor imaging 顯示白質完整性受損。文獻不一致主要歸因於樣本特性、成像協議、動作修正與藥物狀態差異，目前無單一MRI標記足以個級臨斷，但多模態成像在良好表徵的樣本中持續提升對ADHD神經生物學基礎的理解。</p>
+  <div class="card-footer">
+    <span class="tag">ADHD</span><span class="tag">結構成像</span><span class="tag">功能成像</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43233881/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💼</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>過度勞動與醫療工作者血清素-褪黑素相關腦系統結構變異</h3>
+  <p class="journal-source">Occupational and environmental medicine</p>
+  <p>在129位醫療工作者中，定義為每週工作超過52小時的過度勞動與顴後灰質與背外側顴核體積增大、松果體總體積與髓質縮小以及右側腦-腦前葉白質微觀結構改變有關。雖然沒有存活-state functional connectivity的顯著差異存活 FDR 校正，但每週工作時長與結構/微構構測量值呈顯示持續相關。研究認為過度勞動與調節覺醒與復原的腦區與通路結構改變有關，但為橫斷研究，需要縱向驗證。</p>
+  <div class="card-footer">
+    <span class="tag">過度勞動</span><span class="tag">腦結構</span><span class="tag">醫療工作者</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42988600/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>2型糖尿病患者運動干預相關的DNA甲基化變異與認知功能的關聯：一項試點隨機對照試驗</h3>
+  <p class="journal-source">Biological research for nursing</p>
+  <p>試點RCT發現在糖尿病患者中，運動干預與BDNF基因內第1區CpG#-305的甲基化增加相關，而NR3C1基因內第2區CpG#34的甲基化增加與執行功能下降顯著相關。雖然具 preliminary hypothesis-generating 效應，但結果需要在大型研究中驗證，不確認運動與認知之間的機制連結。</p>
+  <div class="card-footer">
+    <span class="tag">2型糖尿病</span><span class="tag">DNA甲基化</span><span class="tag">BDNF</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43231393/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏊</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>青少年時期游泳運動對成年Balb/c小鼠創後應激障礙模型的影響</h3>
+  <p class="journal-source">Physiology &amp; behavior</p>
+  <p>研究檢視了青少年時期游泳運動對成年PTSD模型的保護效果。行為層面發現運動未能預防PTSD負面效應，但BDNF與c-Fos的表現變化顯示運動可以調節前葉、海馬和杏仁核等腦區的神經可塑性與壓力相關神經活動。結果表明，不同類型的運動與發展階段可能需要更全面的分子層面研究。</p>
+  <div class="card-footer">
+    <span class="tag">青少年運動</span><span class="tag">PTSD模型</span><span class="tag">BDNF</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43234118/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>代謝谷氨酸受體2與誘導型核調節因子3之間的雙向互動</h3>
+  <p class="journal-source">Biomedicine &amp; pharmacotherapy = Biomedecine &amp; pharmacotherapie</p>
+  <p>研究發現代謝谷氨酸受體2（mGlu2）與鹽誘導因子激酶3（SIK3）之間存在非經典信號傳遞途徑。mGlu2刺激可透過緩解蛋白激酶A依賴的抑制性 fos phorylation 活化SIK3，反之亦然。該相互作用調節mGlu2的信號轉導，可能影響谷氨酸ergic 精神藥物的治療響應，為新一代抗精神病藥物的機制研究提供了分子層面的解釋。</p>
+  <div class="card-footer">
+    <span class="tag">mGlu2</span><span class="tag">SIK3</span><span class="tag">信號通路</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43233734/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🍕</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>小鼠暴飲暴食的皮質-下丘神經迴路</h3>
+  <p class="journal-source">Neuron</p>
+  <p>研究識別出一個負責強迫飲食的皮質-下丘神經迴路。暴飲暴食誘導的強迫性攝食由下丘顴下區GABAergic神經元驅動，操縱該神經元或其媚腦前葉輸入可雙向調節強迫性進食。影像顯示暴飲暴食改變媚腦前葉神經動力學，產生持續的吸引子狀態，並對可口食物具有持續的選擇性。人類fMRI證實媚腦前葉-顴下區連接與體重與暴飲暴食相關。研究為暴飲暴食與肥胖的干預提供了潛在目標。</p>
+  <div class="card-footer">
+    <span class="tag">暴飲暴食</span><span class="tag">媚腦前葉</span><span class="tag">下丘</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42532033/" target="_blank">PubMed →</a>
+  </div>
+</div></div>
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">代謝與認知</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">發展神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">認知調節</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">腦機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">情感神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">病理機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">運動與精神健康</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">成癮神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">視覺可塑性</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">分子機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">康復醫學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">職業健康</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">飲食神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">1</span>
+    </div></div>
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">社交疼痛</span><span class="keyword">認知重評</span><span class="keyword">行為模擬</span><span class="keyword">顫核</span><span class="keyword">海馬-前額葉</span><span class="keyword">目標導向行為</span><span class="keyword">PTSD</span><span class="keyword">道德傷害</span><span class="keyword">顳側葉</span><span class="keyword">整合應激反應</span><span class="keyword">ISRIB</span><span class="keyword">糖尿病認知功能</span></div></div>
+
+  
+  <div class="link-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy me a coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dlpfc-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
