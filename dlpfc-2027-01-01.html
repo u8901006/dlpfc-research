@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DLPFC Research &middot; 前額葉皮質文獻日報 &middot; 2027年1月1日</title>
+<meta name="description" content="2027年1月1日 前額葉皮質文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .link-banner { margin-top: 16px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-banner + .link-banner { margin-top: 12px; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>DLPFC Research &middot; 前額葉皮質文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2027年1月1日（週五）</span>
+        <span class="badge badge-count">📊 38 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日共收錄 38 篇前額葉皮質相關文獻，涵蓋多個研究領域。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#1</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>同時tNIRS-tDCS：雙側橫眶區腦網絡互作與認知功能的探索性分析</h3>
+  <p class="journal-source">NeuroImage &middot; Simultaneous tNIRS-tDCS: Exploratory Analysis of Brain Network Interaction and Cognitive Function</p>
+  <p>雙側橫眶區是預設模式網絡的關鍵節點，同時tNIRS-tDCS干預相比單一模式和假刺激，在3-back任務中提高了準確率，並在聯想記憶任務中保持更高準確率和更快反應時間。經門實驗顯示預頭葉氧合減少和預領域到顛葉顯時針的方向性連結變化。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Healthy individuals</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Simultaneous tNIRS-tDCS over bilateral angular gyrus</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Sham/single stimulation</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Cognitive performance and brain network interaction</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">tNIRS-tDCS</span><span class="tag">橫眶區</span><span class="tag">認知增強</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43263394/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#2</span>
+    <span class="emoji-icon">💉</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>男性大鼠階層化皮質人口動力學在調節疼痛類行為中的作用</h3>
+  <p class="journal-source">Anesthesiology &middot; A role for hierarchical cortical population dynamics in modulating pain-like behavior in male rats</p>
+  <p>研究證實了從前額葉腦背側區到前扣帶皮質的路徑在疼痛調節中起關鍵作用。激活此路徑可減少疼痛厭惡感，抑制前扣帶皮質 pyramidal neurons。機制涉及局部 interneurons 介導的雙突觸抑制，將 nociceptive information 集中化於前扣帶皮質內部。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Male Sprague-Dawley rats</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">PL-ACC pathway activation/inhibition</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Control</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Pain-like behavior and neural activity</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">PL-ACC pathway</span><span class="tag">疼痛調節</span><span class="tag">光遺傳學</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43262273/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#3</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>ADHD成人對執行功能的反應準備：使用預警反向看航任務的ERP研究</h3>
+  <p class="journal-source">Psychophysiology &middot; Response Preparation and Executive Functions in Adult ADHD: An ERP Study Using a Precued Antisaccade Task</p>
+  <p>ADHD組在反向看航錯誤率較高，CNV振幅較小，提示皮質準備減少。Source imaging顯示CNV來源於 orbitofrontal cortex 和 superior frontal gyrus。發現較差的反應準備有助於解釋ADHD的執行功能困難。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Adults with ADHD</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Precued antisaccade task</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Control group</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Response preparation and executive function</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">ADHD</span><span class="tag">CNV</span><span class="tag">反向看航</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43256688/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#4</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>阿茲海默病源於數十年前被抑制的胚胎腦通路異常重啟</h3>
+  <p class="journal-source">In vivo &middot; Alzheimer&#039;s Disease as the Result of Aberrant Reactivation of Embryonic Brain Pathways Silenced Decades Earlier</p>
+  <p>假說阿茲海默病源於老化應激導致表觀遺傳重啟被抑制的胚胎腦機器，引發軸索「死背」性病變。整合pheWAS和單核轉錄組學數據，發現DLPFC中 MYH10、ARPC2 等基因與淚原密佈密度相關。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Not specified (translational research)</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">Aberrant reactivation of embryonic brain pathways</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Not specified</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Structural vulnerability in AD</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">阿茲海默病</span><span class="tag">胚胎通路</span><span class="tag">DLPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43251302/" target="_blank">閱讀原文 →</a>
+  </div>
+</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#5</span>
+    <span class="emoji-icon">🧬</span>
+    <span class="utility-high">高實用性</span>
+  </div>
+  <h3>Depletion of glucocorticoid receptors in prefrontal cortex pyramidal neurons mitigates stress-induced synaptic and behavioral deficits</h3>
+  <p class="journal-source">Neurobiology of stress &middot; Depletion of glucocorticoid receptors in prefrontal cortex pyramidal neurons mitigates stress-induced synaptic and behavioral deficits</p>
+  <p>在前額葉 pyramidal 神經元特異性敲除糖質受體可緩解慢性不可預測壓力引起的 apical spine density 減少、辨物辨識受損以及 serotonin-evoked sEPSCs 變化。證明 GR 信號在 PFC pyramidal 細胞中對壓力傷害具有關鍵作用。</p>
+  <div class="pico-grid">
+    <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Mice</span></div>
+    <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">GR depletion in PFC pyramidal neurons</span></div>
+    <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">Wild-type mice</span></div>
+    <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">Mitigation of stress-induced deficits</span></div>
+  </div>
+  <div class="card-footer">
+    <span class="tag">糖質受體</span><span class="tag">壓力</span><span class="tag">PFC pyramidal neurons</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43219741/" target="_blank">閱讀原文 →</a>
+  </div>
+</div></div>
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧪</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>乙醇暴露小鼠慢性甲基苯丙胺和利福平的不同行為與區域單胺畫像</h3>
+  <p class="journal-source">ACS omega</p>
+  <p>乙醇暴露會損害後腦功能，慢性甲基苯丙胺和利福平產生不同的單胺變化。利福平顯著降低縮腦和前腦的DOPAC/DA比值，這是主要的藥理指標。甲基苯丙胺無顯著藥效變化，受藥代動力學影響大。行為上，利福平增加未暴露對象的不動時間，而甲基苯丙胺恢復乙醇暴露小鼠的辨識記憶。</p>
+  <div class="card-footer">
+    <span class="tag">乙醇暴露</span><span class="tag">單胺代謝</span><span class="tag">藥物比較</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43264849/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏥</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>真空與熱塑式固定墊準備期間的心理生理反應比較</h3>
+  <p class="journal-source">Journal of applied clinical medical physics</p>
+  <p>比較真空墊和熱塑式墊在固定期間的心理壓力和前額葉血流動力學反應。熱塑式墊被評為更有利放鬆（VAS分數較高）和較少焦慮（STAI-State分數較低）。真空墊產生較高環境噪音和更顯著的前額葉血流動力學變化波動。</p>
+  <div class="card-footer">
+    <span class="tag">NIRS</span><span class="tag">放射治療</span><span class="tag">心理壓力</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43262250/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>酸性恐慌絡：胃腸內感 signalling、神經託脅處理及自律放大在驚恐症中的聯繫</h3>
+  <p class="journal-source">Progress in neuro-psychopharmacology &amp; biological psychiatry</p>
+  <p>提出「酸性恐溼絡」框架，整合胃腸感官生理、中樞威脅處理和自律控製。探討不同迷走和脊椎感官通路與島葉、扣帶皮質、杏仁核-前額葉皮質網絡之間的相互作用。針對胃腸-驚恐關係提出四種可實驗驗證的預測假說。</p>
+  <div class="card-footer">
+    <span class="tag">腦腸軸</span><span class="tag">驚恐症</span><span class="tag">胃腸感官</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43258713/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📐</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>數學概念的領域特異性局部化與不依賴格式的動力學</h3>
+  <p class="journal-source">Cell reports</p>
+  <p>結合7T fMRI和MEG，研究數學概念（整數、分數、幾何圖形）的神經編碼。發現右前斜回側側側溝側首傾向編碼算術概念，左顳下回和雙側後斜回側首傾向編碼幾何概念。數學概念在類別和數量維度上組織，具有重疊但部分獨特的腦區支撐。</p>
+  <div class="card-footer">
+    <span class="tag">數學概念</span><span class="tag">fMRI</span><span class="tag">MEG</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43257712/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👶</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>婴兒恐懼記憶表現個體差異及焦慮行為：性別差異和潛在神經生物標記物檢查</h3>
+  <p class="journal-source">Developmental psychobiology</p>
+  <p>雄性大鼠中，婴兒期較好的恐懼記憶與青春期的焦慮行為相關，雌性無顯著相關。發現恐懼記憶與海馬後部纖維成長因子-2的正相關僅在雄性出現。</p>
+  <div class="card-footer">
+    <span class="tag">婴兒恐懼記憶</span><span class="tag">焦慮行為</span><span class="tag">性別差異</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43251595/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">⚕️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>雄性大鼠系統給予合成類固醇的神經化學與行為效應</h3>
+  <p class="journal-source">Current research in pharmacology and drug discovery</p>
+  <p>合成類固醇 administration 改變 mPFC 和 dorsal hippocampus 的氨基酸水平（主要是谷氨酸系統）。錯體 plus stanozolol 組別在 Elevated Plus Maze 測得焦慮行為顯著改變。表明 AAS 通過調節谷氨酸傳導影響認知和攻擊性。</p>
+  <div class="card-footer">
+    <span class="tag">合成類固醇</span><span class="tag">谷氨酸</span><span class="tag">焦慮行為</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43249082/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏥</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>輕腦卒中急性期與健康對照者行走時前額葉氧合比較</h3>
+  <p class="journal-source">Advances in experimental medicine and biology</p>
+  <p>輕腦卒中急性期患者行走時前額葉區域供氧量（rSO2）顯著低於年輕和年長健康對照者。雖無 O2Hb、HHb、THb 組別差異，rSO2 監測可能指導急性期安全個性化康復策略。</p>
+  <div class="card-footer">
+    <span class="tag">前額葉氧合</span><span class="tag">腦卒中</span><span class="tag">NIRS</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43226969/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🤕</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>Migraine patients assessed by fNIRS顯示的腦血管反應機制障礙</h3>
+  <p class="journal-source">Advances in experimental medicine and biology</p>
+  <p>偏頭痛患者在 breath-holding 和 hyperventilation 任務中，前額葉血管反應的時間動力學出現顯著差異。發現動脈反應加速但靜脈回復延遲，提示前額葉存在血管反應功能障礙。</p>
+  <div class="card-footer">
+    <span class="tag">偏頭痛</span><span class="tag">fNIRS</span><span class="tag">血管反應</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43226967/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🛠️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>使用血流模態分離優化運動想象時前額葉氧合的精細解讀</h3>
+  <p class="journal-source">Advances in experimental medicine and biology</p>
+  <p>應用血流模態分離法分離運動想象時前額葉的局部腦功能和系統生理信號。發現局部 oxy-Hb-F 增加與精神 chronometry 比負相關，提示系統信號可能干擾 fNIRS 解讀，HMS 方法可提高精準度。</p>
+  <div class="card-footer">
+    <span class="tag">運動想象</span><span class="tag">fNIRS</span><span class="tag">血流模態分離</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43226966/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏉</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>fNIRS in Concussion Assessment: An Analysis of Youth and Semi Professional Rugby Players</h3>
+  <p class="journal-source">Advances in experimental medicine and biology</p>
+  <p>在預賽、季中和季末收集 fNIRS 數據，以及腦震盪球員的額外評估。SPM 分析發現兩個通道有顯著組別差異， concussed players 在急性恢復期 Beta_Work 增加。支持空間分辨 fNIRS 指標識別腦震盪相關功能變化。</p>
+  <div class="card-footer">
+    <span class="tag">腦震盪</span><span class="tag">fNIRS</span><span class="tag">運動隊</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43226946/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔄</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>medial prefrontal cortex 與 ventral tegmental area 之間循環神經環路在壓力下的性特異性空間重組</h3>
+  <p class="journal-source">Neurobiology of stress</p>
+  <p>雙向 tracing 標識了 VTA 內三個亚population（mPFC-projection, receipt, bidirectional）。雄性壓力產生對槽向激活圖案，雌性表現均一增加。慢性壓力促進 VTA 內聚集的熱點組織和 bidirectionally connected neurons 的局部豐富。</p>
+  <div class="card-footer">
+    <span class="tag">mPFC-VTA circuit</span><span class="tag">壓力</span><span class="tag">性差異</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43170107/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🍺</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>酒精使用障礙的 resting-state frontostriatal dysconnectivity 和認知障礙</h3>
+  <p class="journal-source">Psychiatry research. Neuroimaging</p>
+  <p>酒精使用障礙患者表現 frontoparietal、temporal 和 cerebellar 地區與 DLPFC、DS 的 hypoconnectivity。渴求與左 DS-right supramarginal gyrus 連結負相關，認知障礙與右 DLPFC 連結相關。提供循環電路框架的初步支持。</p>
+  <div class="card-footer">
+    <span class="tag">酒精使用障礙</span><span class="tag">前額葉-丘腦</span><span class="tag">認知功能</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42950661/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">♿</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>Williams 症候群行為抑制任務前額葉激活的功能性近紅外光譜可行性研究</h3>
+  <p class="journal-source">Journal of intellectual disability research : JIDR</p>
+  <p>驗證 fNIRS 在 Williams 症候群個體行為抑制任務中的可行性。WS 組 commission error rate 顯著高於對照組，fNIRS 捕捉到不同的前額葉激活模式，雖然激活與行為表現無顯著相關。支持 fNIRS 作為低負擔腦成像工具的可行性。</p>
+  <div class="card-footer">
+    <span class="tag">Williams 症候群</span><span class="tag">fNIRS</span><span class="tag">行為抑制</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42747798/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>大腦中 RGS7：區域特異功能與憂鬱症意義</h3>
+  <p class="journal-source">Biochemical pharmacology</p>
+  <p>RGS7 是調節 G protein 信號的重要分子，通過 GPR158 在慢性壓力下上調，導致 cAMP 穩態破裂和神經元 excitability 改變。RGS7-deficient mice 顯示抗憂鬱樣特徵與 mPFC 和 striatum 相關。綜討 RGS7 在壓力和憂鬱症病理機制中的潛在治療目標。</p>
+  <div class="card-footer">
+    <span class="tag">RGS7</span><span class="tag">憂鬱症</span><span class="tag">GPR158</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43110134/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>主要憂鬱症中的糖基化作為神經化學界面：機制、生物標記物和轉譯前景</h3>
+  <p class="journal-source">Biochemical and biophysical research communications</p>
+  <p>敘述性綜述了各類型糖基化在憂鬱症中的角色，包括 O-GlcNAcylation、N-glycosylation 等。證實 astrocytic OGT-GLT-1 媒介的谷氨酸穩態、AMPAR 運輸和 ST3GAL1 相關 O-glycan sialylation 在 mPFC 中具有因果證據。人類研究識別出候選糖基化簽證，但重現性和腦對應仍待確立。</p>
+  <div class="card-footer">
+    <span class="tag">糖基化</span><span class="tag">憂鬱症</span><span class="tag">生物標記物</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43103036/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>甘曲西酮對單次延長壓力暴露小鼠焦慮行為的影響</h3>
+  <p class="journal-source">Fundamental &amp; clinical pharmacology</p>
+  <p>研究檢驗 Ganaxolone (合成神經類固醇) 在單次延長壓力小鼠模型中的抗焦慮效果。結果顯示 Ganaxolone 顯著抑制焦慮行為，特別是在開放迷路測試中，但未顯著影響皮質邊緣腦內的 allopregnanolone 和 corticosterone 水平，提出其作為創傷後應激障礙焦慮症狀的非苯二氮平治療方案的潛力。</p>
+  <div class="card-footer">
+    <span class="tag">neurosteroid</span><span class="tag">anxiety</span><span class="tag">PTSD</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43099770/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔬</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>RiboMeth-測序揭示大憂抑症患者顳葉前葉皮質選擇性核糖體 RNA 2&#039;-O-甲基化改變</h3>
+  <p class="journal-source">Biological psychiatry global open science</p>
+  <p>利用 RiboMeth-seq 技術在大憂抑症患者與對照組的顳葉前葉皮質中映射 rRNA 2&#039;-O-甲基化位點。雖全局修飾模式相似，但識別出 8 個顯著改變的甲基化位點（4 個 28S rRNA 及 4 個 18S rRNA），表明憂鬱症與核糖體功能的目標性改變而非廣泛破壞有關，為精神疾病提供新的分子層面理解。</p>
+  <div class="card-footer">
+    <span class="tag">rRNA methylation</span><span class="tag">MDD</span><span class="tag">translational regulation</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42999788/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👁️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>大憂抑症平滑追視眼運動中的功能連結</h3>
+  <p class="journal-source">Psychiatry research</p>
+  <p>研究使用 fMRI 探討大憂抑症患者在有無背景刺激時的平滑追視眼運動神經基礎。發現背景刺激條件下，MDD 組表現出視覺與右前額葉之間增強的功能連結，同時前額球-視覺和左前額-腦底核等fronto-oculomotor 及 fronto-striatal 網絡連結性受損，提示雖行為表現保存，但存在潛在的補償性神經機制重組。</p>
+  <div class="card-footer">
+    <span class="tag">smooth pursuit</span><span class="tag">fMRI</span><span class="tag">prefrontal connectivity</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42956653/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🦋</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>亞扣槭：功能與神經基礎</h3>
+  <p class="journal-source">Hearing research</p>
+  <p>綜述文章詳細介紹了亞扣槭的結構、功能及其神經基礎。作為情緒處理的關鍵腦區，亞扣槭對環境刺激（特別是聲音）敏感，在威脅檢測後觸發 fight-or-flight 響應。文中闡述了亞扣槭在恐懼條件作業中的核心角色，其神經元類型分佬（興奮性與抑制性）以及與其他腦區（如前額葉、海馬）的投射通路，為理解焦慮、憂鬱等精神疾病提供了基礎解釋。</p>
+  <div class="card-footer">
+    <span class="tag">amygdala</span><span class="tag">fear conditioning</span><span class="tag">psychiatric disorders</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42925574/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌸</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>基於階段和情境的氧肽調節恐懼記憶：神經生物學機制與 PTSD 意義</h3>
+  <p class="journal-source">Neuroscience and biobehavioral reviews</p>
+  <p>回顧氧肽在恐懼記憶調節中的階段依賴與情境依賴效應。文中綜合證據表明氧肽在恐懼記憶獲得、巩固、檢索、重新巩固和滅滅過程中具有異質效應，而非單純的抗焦慮或滅滅促進作用。人體研究顯示鼻噴劑氧肽可調節相關神經生理與社會認知過程，但臨床效果證據有限且不一致，提示需更精準的適用人群與時間點選擇。</p>
+  <div class="card-footer">
+    <span class="tag">oxytocin</span><span class="tag">fear memory</span><span class="tag">PTSD</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42892461/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>兒童唐氏細胞質高碳酸血症與自主神經功能異常</h3>
+  <p class="journal-source">Journal of intellectual disability research : JIDR</p>
+  <p>研究發現唐氏症兒童夜間 PtcCO2 水平顯著高於正常發展兒童，伴隨失眠、注意力困難、打呼聲等睡眠呼吸暫停臨床徵象，以及眼科和消化系統自主神經功能受損。雖無法證實 PtcCO2 與執行功能或運動技能之間存在相關性，但支持全身自主神經功能缺陷影響化學敏感性的假說。</p>
+  <div class="card-footer">
+    <span class="tag">唐氏症</span><span class="tag">自主神經功能</span><span class="tag">睡眠呼吸暫停</span><span class="tag">CO2 監測</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42767809/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🗣️</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>雙語主義調節老年大腦-認知關係：HABS-HD 研究</h3>
+  <p class="journal-source">Neurobiology of aging</p>
+  <p>研究發現雙語主義與老年人總腦容積、海馬體容積或白質病變無顯著差異，但在基線分析中，雙語主義調節了總腦容積與執行功能，以及海馬體容積與情緒記憶之間的關係，使得這些認知功能對腦結構的依賴度降低，支持「認知儲備」的概念。然而，雙語主義對腦變化與認知變化長期關聯無顯著效應，其影響主要體現在基線時點。</p>
+  <div class="card-footer">
+    <span class="tag">雙語主義</span><span class="tag">認知儲備</span><span class="tag">腦結構</span><span class="tag">老年化</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42766942/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">👂</span>
+    <span class="utility-mid utility-sm">中</span>
+  </div>
+  <h3>人腦皮質退化句子的偏好性回應：經頭顱電電圖顱內電生理研究</h3>
+  <p class="journal-source">Hearing research</p>
+  <p>使用頭顱內電生理技術發現，清晰句子在核心聽覺皮質和腦乳突系統顯示偏好性回應，而退化句子則反映較高的處理需求。主要在核心聽覺區和軸索束觀察到偏好回應，預射質前葉皮質 virtually 皆無此類回應。清晰偏好可能由光譜複雜性和可理解性驅動，退化偏好反映具有挑戰性聆聽狀況下的處理需求。</p>
+  <div class="card-footer">
+    <span class="tag">頭顱內電生理</span><span class="tag">退化語音</span><span class="tag">聽覺皮質</span><span class="tag">前葉皮質</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43050754/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>創傷性腦損傷患者認知訓練配合經顱直流電刺激對記憶的影響</h3>
+  <p class="journal-source">Brain injury</p>
+  <p>對創傷性腦損傷患者接受雙側額葉皮質、雙側時間皮質或假刺激的記憶結果進行比較。結果顯示，tDCS聯同認知訓練在立即後和3個月後均未與安慰劑相比顯著改善記憶、執行功能或注意力。</p>
+  <div class="card-footer">
+    <span class="tag">tDCS</span><span class="tag">創傷性腦損傷</span><span class="tag">記訓練</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43262139/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💡</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3> coloured light exposure 下 Mayer 波振盪的 fNIRS insight</h3>
+  <p class="journal-source">Advances in experimental medicine and biology</p>
+  <p>彩色光暴露顯著增強左前額葉 Mayer 波功率，揭示 hemispheric asymmetry（左優於右）和 regional specificity。藍光 vs 紅光在前額葉的差異顯著，提示彩色光對自律神經調節有複雜皮質效應。</p>
+  <div class="card-footer">
+    <span class="tag">Mayer wave</span><span class="tag">彩色光</span><span class="tag">fNIRS</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43226941/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🔥</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>抑鬱和焦慮症中的神經炎症：生物標記物和個人化治療策略的敘述性觀點</h3>
+  <p class="journal-source">La Clinica terapeutica</p>
+  <p>敘述性綜述了神經炎症在抑鬱和焦慮症中的機制，涵蓋微膠細胞、星形膠質、血腦屏障、神傳質代謝和突觸可塑性。炎症訊號與 kynurenine 代謝轉移相關，作為情緒調節的橋樑。CRP 和 cytokine 作為研究分層的候選工具， translocator protein imaging 可視視 central immune activity。</p>
+  <div class="card-footer">
+    <span class="tag">神經炎症</span><span class="tag">抑鬱</span><span class="tag">焦慮症</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43170628/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">⚖️</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>PTSD 單次試驗連結揭示選擇性安全學習缺陷</h3>
+  <p class="journal-source">Biological psychiatry global open science</p>
+  <p>分析 reversal threat conditioning task 中的 trial-by-trial fMRI 連結。PTSD 組 amygdala-vmPFC 連結模式反轉（正向而非負向），與對照組一致的安全信號機制不同。提示 PTSD 涉及安全相關更新電路的選擇性 disruption。</p>
+  <div class="card-footer">
+    <span class="tag">PTSD</span><span class="tag">安全學習</span><span class="tag">amygdala-vmPFC</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43141127/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💡</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>產後抑鬱中的快感缺失：神經炎症與多巴功能的角色</h3>
+  <p class="journal-source">Biological psychiatry global open science</p>
+  <p>綜述文章探討產後抑鬱中快感缺失的神經生物學機制，重點分析神經炎症如何透過影響多巴胺獎勵回路導致動力功能受損。提出兩條互補路徑：腦核亭亭微電路內的局部炎症影響多巴胺釋放，以及 corticostriatal 迴路功能受損影響前額葉對獎勵價值的調節，為生物學化介入提供理論依據。</p>
+  <div class="card-footer">
+    <span class="tag">postpartum depression</span><span class="tag">anhedonia</span><span class="tag">neuroinflammation</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43034850/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📊</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>亞扣槭皮質功能連結預測情感調節治療響應：系統評述</h3>
+  <p class="journal-source">Biological psychiatry global open science</p>
+  <p>系統評述分析亞扣槭皮質 (sgACC) 靜息功能連結預測重複性顱內磁刺激 (rTMS) 等神經調節治療在憂鬱症中的響應。發現較高的 sgACC-right DLPFC 連結性與症狀改善較差相關，而 sgACC-medial OFC 連結性較強則與改善良好，結果多見於個人化刺激方案，強調需標準化研究以確認臨床實用性。</p>
+  <div class="card-footer">
+    <span class="tag">sgACC</span><span class="tag">functional connectivity</span><span class="tag">rTMS prediction</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42997793/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>解碼髒著生成：在精神疾病中被忽視的角色</h3>
+  <p class="journal-source">Journal of psychiatric research</p>
+  <p>回顧文獻關於髒著在精神疾病中的作用，包括憂鬱症、自殺、慢性酒精使用、精神分裂症和雙極情感障礙。發現各障礙共有髒著減少的病理特徵，憂鬱症報告前葉皮質髒著減少，雙極情感障礙則在胼腦和內囊前部等處。文中討論了髒著生成機制、成像技術局限性以及未來治療發展的潛力。</p>
+  <div class="card-footer">
+    <span class="tag">myelination</span><span class="tag">neurobiology</span><span class="tag">neuropsychiatric disorders</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42945872/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🕶️</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>認知與身體效果研究：輕度認知障礙與主觀認知下降者的虛擬康復系統系統綮合分析</h3>
+  <p class="journal-source">The American journal of geriatric psychiatry : official journal of the American Association for Geriatric Psychiatry</p>
+  <p>虛擬實境介入對輕度認知障礙及主觀認知下降老年人有顯著大效應，特別是提升全球認知功能和記憶力。對處理速度和持續注意力有大但未達顯著水平的趨勢。執行功能顯示顯著中等效應。非沉浸式介入對全球認知功能的效果優於沉浸式，總時長超過 900 分鐘者效果顯著。</p>
+  <div class="card-footer">
+    <span class="tag">虛擬實境</span><span class="tag">輕度認知障礙</span><span class="tag">主觀認知下降</span><span class="tag">認知重建</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42754454/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🩺</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>中風上肢復康：非初級運動區的臨床相關性系統綮合綊討</h3>
+  <p class="journal-source">Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology</p>
+  <p>隨著腦纖維束完整性減損，中風患者上肢復康越來越依賴非初級運動區。 proximal 肌肉恢復涉及對側背外側前額葉皮質， distal 恢復涉及包括前額葉皮質、輔助運動區、腦束回帶、腦前葉皮質、腦側側頭葉前野和腹側腹側葉溝在內的較廣泛網絡。急性和亞急性期對側腦束回帶顯示惡適效應，而慢性期對側背外側前額葉皮質則支持復康。</p>
+  <div class="card-footer">
+    <span class="tag">中風</span><span class="tag">上肢復康</span><span class="tag">非初級運動區</span><span class="tag">腦纖維束</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42887330/" target="_blank">PubMed →</a>
+  </div>
+</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">⚡</span>
+    <span class="utility-high utility-sm">高</span>
+  </div>
+  <h3>帕金森病運動功能與生活質的非侵入性腦刺激系統綮合分析</h3>
+  <p class="journal-source">Journal of clinical neuroscience : official journal of the Neurosurgical Society of Australasia</p>
+  <p>網路元分析顯示 cTBS-SMA 在短期運動功能和 HF-rTMS-M1+SMA 在長期運動功能中排名最高，且顯著優於安慰劑。雖然 HF-rTMS-SMA 和 LF-rTMS-M1 在長期和短期生活質排名靚前，但均無顯著優於安慰劑。整體來說，大多數生活質結果的高排名干預在統計學上無顯著差異。</p>
+  <div class="card-footer">
+    <span class="tag">帕金森病</span><span class="tag">非侵入性腦刺激</span><span class="tag">網路元分析</span><span class="tag">UPDRS-III</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42879971/" target="_blank">PubMed →</a>
+  </div>
+</div></div>
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">臨床研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">4</span>
+    </div><div class="topic-row">
+      <span class="topic-name">認知神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:75%"></div></div>
+      <span class="topic-count">3</span>
+    </div><div class="topic-row">
+      <span class="topic-name">藥理研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">發展神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">壓力研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">2</span>
+    </div><div class="topic-row">
+      <span class="topic-name">腦刺激研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">疼痛研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">臨床應用</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">理論�綜述</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">臨床神經科學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經退行性疾病</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">方法學研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">生理研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">理論綜述</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">精神病學研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">成癮研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">分子研究</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">分子綜述</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">藥物治療</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">心理病理機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">分子機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經影像</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">病理生物學</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">腦構構</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經調節</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">流行病學與臨床特徵</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">治療干預與效果分析</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經生理機制</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經復康</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div><div class="topic-row">
+      <span class="topic-name">神經調節與療效排名</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+      <span class="topic-count">1</span>
+    </div></div>
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">乙醇暴露</span><span class="keyword">單胺代謝</span><span class="keyword">藥物比較</span><span class="keyword">tNIRS-tDCS</span><span class="keyword">橫眶區</span><span class="keyword">認知增強</span><span class="keyword">PL-ACC pathway</span><span class="keyword">疼痛調節</span><span class="keyword">光遺傳學</span><span class="keyword">NIRS</span><span class="keyword">放射治療</span><span class="keyword">心理壓力</span></div></div>
+
+  
+  <div class="link-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <span class="link-name">李政洋身心診所首頁</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📧</span>
+      <span class="link-name">訂閱電子報</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner">
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <span class="link-name">Buy me a coffee</span>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/dlpfc-research">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
